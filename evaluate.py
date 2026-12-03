@@ -139,12 +139,13 @@ def write_reports(rows):
         m = statistics.mean(vals)
         return f"{m:{fmt}} ({min(vals):{fmt}}–{max(vals):{fmt}})" if len(vals) > 1 else f"{m:{fmt}}"
     FMT = {"input_tokens": ",.0f", "output_tokens": ",.0f", "cost_usd": ".4f", "latency_s": ".1f", "generated_lines": ",.0f"}
-    lines = ["# תוצאות", "", f"ממוצע על פני ההרצות, ובסוגריים הטווח. היום בדפדפן קובע ל-{config.FIXED_TODAY}.", ""]
+    lines = ["# תוצאות", "", "כל ערך בטבלאות הוא ממוצע על פני ההרצות, ובסוגריים מופיע הטווח. "
+             f"בזמן הבדיקה התאריך בדפדפן נקבע ל-{config.FIXED_TODAY}.", "", repro.LEGEND, ""]
     models = sorted({r["model"] for r in rows}, key=lambda m: (config.MODELS + [m]).index(m))
     for model, sc in [(m, sc) for m in models for sc in config.SCENARIOS]:
         sub = [r for r in rows if r["scenario"] == sc and r["model"] == model]
         if not sub: continue
-        lines += [f"## {model} – {sc}", "", "| גישה | n | " + " | ".join(c[1] for c in cols) + " |",
+        lines += [f"## {model}: {repro.SC_NAMES[sc]} ({sc})", "", "| גישה | n | " + " | ".join(c[1] for c in cols) + " |",
                   "|---|---|" + "---|" * len(cols)]
         for ap in config.APPROACHES:
             rs = [r for r in sub if r["approach"] == ap]
@@ -156,18 +157,18 @@ def write_reports(rows):
                                 ("input_tokens", "output_tokens", "cost_usd", "latency_s", "generated_lines")) + " |")
         lines.append("")
     lines += ["## קוד שנכתב מראש (שורות לא ריקות)", "",
-              f"- ds.js: {loc(os.path.join(ROOT, 'lib', 'ds.js'))} (משמש בגישות B1, B2, C)",
-              f"- renderer.js: {loc(os.path.join(ROOT, 'lib', 'renderer.js'))} (משמש בגישות B1, B2)", "",
-              f"עלות כוללת של הניסוי: ${sum((r['cost_usd'] or 0) for r in rows):.4f}"] + \
+              f"- `ds.js`: {loc(os.path.join(ROOT, 'lib', 'ds.js'))} (משמש בגישות B1, B2 ו-C)",
+              f"- `renderer.js`: {loc(os.path.join(ROOT, 'lib', 'renderer.js'))} (משמש בגישות B1 ו-B2)", "",
+              f"העלות הכוללת של הניסוי: ${sum((r['cost_usd'] or 0) for r in rows):.4f}"] + \
              [f"- {m}: ${sum((r['cost_usd'] or 0) for r in rows if r['model'] == m):.4f}" for m in models]
     open(os.path.join(RESULTS_DIR, "summary.md"), "w", encoding="utf-8").write("\n".join(lines))
 
 def write_catalog():
     os.makedirs(RESULTS_DIR, exist_ok=True)
     names = {"S": "מבנית", "A": "נגישות", "V": "סמנטית", "B": "התנהגותית", "U": "אילוץ שלא התבקש"}
-    out = ["# קטלוג הבדיקות (הוגדר לפני ההרצה)", "", f"היום בדפדפן: {config.FIXED_TODAY}", ""]
+    out = ["# קטלוג הבדיקות (הוגדר לפני ההרצה)", "", f"בכל הבדיקות התאריך בדפדפן נקבע ל-{config.FIXED_TODAY}.", ""]
     for sc in config.SCENARIOS:
-        out += [f"## {sc}", "", "| מזהה | קטגוריה | דרישה | תיאור | קלט | פלט צפוי | תנאי הצלחה |", "|---|---|---|---|---|---|---|"]
+        out += [f"## {repro.SC_NAMES[sc]} ({sc})", "", "| מזהה | קטגוריה | דרישה | תיאור | קלט | פלט צפוי | תנאי הצלחה |", "|---|---|---|---|---|---|---|"]
         for t in catalog.catalog(sc):
             cell = lambda x: str(x).replace("|", "\\|")
             out.append("| " + " | ".join(cell(x) for x in (t["id"], names[t["cat"]], t["req"], t["desc"], t["input"],

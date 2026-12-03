@@ -140,7 +140,7 @@ def structure_tests(sc, prefix):
         b = ui.submit()
         return [check("submit exists", b.count() > 0),
                 check("label", b.count() > 0 and s["submit_label"] in (b.text_content() or ""), b.text_content() if b.count() else "")]
-    tests.append(T(f"{prefix}-S4", "C4", "S", "כפתור שליחה מסוג submit עם התווית שבמפרט", "טעינת הממשק (באשף: השלב האחרון)",
+    tests.append(T(f"{prefix}-S4", "C4", "S", "כפתור שליחה מסוג submit עם התווית שבמפרט", "טעינת הממשק (בממשק הרב-שלבי: השלב האחרון)",
                    f"button[type=submit] עם הטקסט \"{s['submit_label']}\"", "שתי הבדיקות", submit_fn))
     def axe_fn(ui):
         v = ui.axe(); bad = [x for x in v if x["impact"] in ("serious", "critical")]

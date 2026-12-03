@@ -11,8 +11,14 @@ import collections, glob, json, os, statistics
 import config
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-NAMES = {"A": "A – HTML חופשי", "B1": "B1 – JSON לפי סכמה, regex בלבד", "B2": "B2 – JSON לפי סכמה + validators",
-         "C": "C – HTML עם ספריית הרכיבים"}
+# Names used in the paper. Also used by evaluate.py for the headings and legends of the reports.
+NAMES = {"A": "הנחיה חופשית", "B1": "סכמה מוגבלת", "B2": "סכמה מורחבת", "C": "Grounding"}
+SC_NAMES = {"s1_contact": "טופס פשוט", "s2_insurance": "טופס עם תלויות", "s3_wizard": "ממשק אינטראקטיבי רב-שלבי"}
+
+
+LEGEND = ("בטבלאות הגישות מופיעות לפי המזהים שלהן: A היא ההנחיה החופשית, B1 הסכמה המוגבלת, B2 הסכמה המורחבת "
+          "ו-C גישת ה-Grounding. גם התרחישים מופיעים לפי המזהים: `s1_contact` הוא הטופס הפשוט, `s2_insurance` "
+          "הטופס עם התלויות ו-`s3_wizard` הממשק האינטראקטיבי הרב-שלבי.")
 
 
 def load_runs(runs_dir):
@@ -44,8 +50,8 @@ def section_dates(runs):
     by = collections.defaultdict(list)
     for r in runs: by[r["meta"]["model_requested"]].append(r["meta"]["started_utc"])
     for m, ts in by.items(): L.append(f"| `{m}` | {min(ts)[:19]} | {max(ts)[:19]} |")
-    L += ["", f"בזמן הבדיקה \"היום\" בדפדפן מקובע ל-{config.FIXED_TODAY} (בשעה 10:00), כך שבדיקות הגיל והתאריך "
-              "אינן תלויות ביום שבו מריצים את הבודק.", ""]
+    L += ["", f"בזמן הבדיקה התאריך בדפדפן נקבע ל-{config.FIXED_TODAY} בשעה 10:00, כך שבדיקות הגיל והתאריך "
+              "לא תלויות ביום שבו מריצים את הבודק.", ""]
     return L
 
 
@@ -64,22 +70,22 @@ def section_params(runs):
          f"| `thinking` | {'לא נשלח (ברירת מחדל: adaptive thinking)' if think == ['null'] else ', '.join(think)} | טוקני החשיבה נספרים כטוקני פלט ומחויבים ככאלה |",
          f"| `system` | זהה בכל הבקשות | `prompts/system.md` |",
          f"| מספר הרצות לכל צירוף | {config.RUNS} | בסדר משולב: הרצה k של כל הצירופים לפני הרצה k+1 |",
-         f"| ניסיונות חוזרים | עד 5, רק על שגיאות תעבורה או API | פלט של המודל אינו נדגם מחדש לעולם |",
-         "", "**סיבת העצירה של כל התשובות:** " + ", ".join(f"`{k}` ({v})" for k, v in stops.items()), "",
-         f"**סביבת ההרצה:** Python {m0['python']}, ‏anthropic SDK {m0['sdk']}, ‏{m0['os']}.", ""]
+         f"| ניסיונות חוזרים | עד 5, רק על שגיאות תעבורה או API | פלט של המודל לא נדגם מחדש אף פעם |",
+         "", "סיבת העצירה בתשובות: " + ", ".join(f"`{k}` ({v})" for k, v in stops.items()) + ".", "",
+         f"סביבת ההרצה: Python {m0['python']}, ‏anthropic SDK {m0['sdk']}, ‏{m0['os']}.", ""]
     return L
 
 
 def section_interface(runs):
     L = ["## 4. ממשק ההפעלה בכל אחת מהגישות", "",
-         "כל הגישות הופעלו דרך אותו ממשק: Anthropic Messages API (`POST /v1/messages`), קריאה אחת ללא streaming, "
-         "באמצעות ה-SDK הרשמי ל-Python. אין שימוש בכלים (tools), באחזור, בזיכרון שיחה או ב-batch.", "",
+         "כל הגישות הופעלו דרך אותו ממשק, Anthropic Messages API (`POST /v1/messages`), בקריאה אחת בלי streaming "
+         "ובאמצעות ה-SDK הרשמי ל-Python. לא השתמשתי בכלים (tools), באחזור, בזיכרון שיחה או ב-batch.", "",
          "| גישה | תוכן הודעת המשתמש | `output_config.format` | איך הפלט הופך לדף שנבדק |", "|---|---|---|---|",
-         "| A | מפרט + ממשק טכני + הוראות פלט (`prompts/A.md`) | לא נשלח | מחולץ בלוק ```` ```html ```` מהטקסט ונשמר כקובץ |",
-         "| B1 | מפרט + ממשק טכני + הוראות פלט (`prompts/B1.md`) | `json_schema` עם `schemas/b1.json` | ה-JSON מוטמע בדף קבוע שמפעיל את `renderer.js` |",
-         "| B2 | כמו B1, עם רשימת validators (`prompts/B2.md`) | `json_schema` עם `schemas/b2.json` | כמו B1 |",
-         "| C | מפרט + ממשק טכני + תיעוד הספרייה (`prompts/C.md`, `lib/ds_docs.md`) | לא נשלח | מחולץ בלוק ```` ```html ```` שטוען את `ds.js` |", ""]
-    L += ["אורך הקלט בפועל (טוקנים, זהה בכל ההרצות של אותו צירוף):", "", "| גישה | " +
+         "| הנחיה חופשית (A) | מפרט + ממשק טכני + הוראות פלט (`prompts/A.md`) | לא נשלח | מחולץ בלוק ```` ```html ```` מהטקסט ונשמר כקובץ |",
+         "| סכמה מוגבלת (B1) | מפרט + ממשק טכני + הוראות פלט (`prompts/B1.md`) | `json_schema` עם `schemas/b1.json` | ה-JSON מוטמע בדף קבוע שמפעיל את `renderer.js` |",
+         "| סכמה מורחבת (B2) | כמו B1, עם רשימת validators (`prompts/B2.md`) | `json_schema` עם `schemas/b2.json` | כמו B1 |",
+         "| Grounding (C) | מפרט + ממשק טכני + תיעוד הספרייה (`prompts/C.md`, `lib/ds_docs.md`) | לא נשלח | מחולץ בלוק ```` ```html ```` שטוען את `ds.js` |", ""]
+    L += ["אורך הקלט בפועל בטוקנים. הוא זהה בכל ההרצות של אותו צירוף.", "", "| גישה | " +
           " | ".join(config.SCENARIOS) + " |", "|---|" + "---|" * len(config.SCENARIOS)]
     tok = {}
     for r in runs: tok[(r["meta"]["approach"], r["meta"]["scenario"])] = r["meta"]["usage"].get("input_tokens")
@@ -90,13 +96,13 @@ def section_interface(runs):
 
 
 def section_schemas(runs):
-    L = ["## 5. סכמת JSON המלאה כפי שנמסרה ל-API", "",
-         "הסכמות להלן נלקחו מתוך קובץ `request.json` של הרצה בפועל, כלומר זה הגוף שנשלח ל-API. "
-         "נבדק שהסכמה זהה בכל ההרצות של אותה גישה.", ""]
+    L = ["## 5. סכמות ה-JSON המלאות כפי שנשלחו ל-API", "",
+         "הסכמות שלמטה נלקחו מקובץ `request.json` של הרצה אמיתית, כלומר מהגוף שנשלח ל-API. "
+         "הסקריפט בודק שהסכמה זהה בכל ההרצות של אותה גישה.", ""]
     for ap in ("B1", "B2"):
         ss = {json.dumps(r["req"]["output_config"]["format"], sort_keys=True) for r in runs if r["meta"]["approach"] == ap}
         if not ss: continue
-        L += [f"### {ap} ({'זהה ב-' if len(ss) == 1 else 'שונה בין '}{sum(r['meta']['approach'] == ap for r in runs)} הרצות)", "",
+        L += [f"### {NAMES[ap]} ({ap}), {'זהה ב-' if len(ss) == 1 else 'שונה בין '}{sum(r['meta']['approach'] == ap for r in runs)} הרצות", "",
               "```json", json.dumps(json.loads(next(iter(ss))), ensure_ascii=False, indent=2), "```", ""]
     return L
 
@@ -105,7 +111,7 @@ ALGO = r"""## 6. תיאור אלגוריתמי של ה-Renderer ושל הבוד�
 
 ### 6.1 ה-Renderer (`lib/renderer.js`, גישות B1 ו-B2)
 
-ה-Renderer אינו מוסיף לוגיקת תקינות משלו. הוא רק ממפה את ה-JSON לקריאות ל-API של `ds.js`.
+ה-Renderer לא מוסיף לוגיקת תקינות משלו. הוא רק ממפה את ה-JSON לקריאות ל-API של `ds.js`.
 
 ```
 Algorithm R  renderConfig(config, container)
@@ -143,7 +149,7 @@ Submit / Next enabled  ⇔  error(f) = "" for every field f of the form / curren
 
 ### 6.3 הבודק האוטומטי (`evaluate.py`, `tests/engine.py`, `tests/catalog.py`)
 
-הבודק תלוי רק בממשק הטכני המחייב (`scenarios/contract.md`), ולא בגישה שיצרה את הדף.
+הבודק תלוי רק בממשק הטכני המחייב (`scenarios/contract.md`) ולא בגישה שיצרה את הדף.
 
 ```
 Algorithm T  Evaluate(page P, scenario s)
@@ -162,9 +168,15 @@ Rejected(field, v): (aria-invalid = "true" ∧ visible linked error text)
 Error text = a linked element that is visible and non-empty, excluding a hint whose text is unchanged
 ```
 
-סוגי הבדיקות בקטלוג: **S** – מבנה (שדות, סוגים, תוויות, אחידות, כפתור); **A** – נגישות (axe-core, הפרות serious/critical);
-**V** – ערכים חיוביים ושליליים לכל כלל, כולל מקרי קצה; **B** – התנהגות (כפתור מושבת, כל שדה חובה בנפרד, שדות מותנים ומעברים
-ביניהם, ניווט באשף, מסך סיכום); **U** – ערכים שהמפרט מתיר ושרק כלל שלא התבקש היה דוחה.
+סוגי הבדיקות בקטלוג:
+
+| סוג | מה נבדק |
+|---|---|
+| S | מבנה: שדות, סוגי שדות, תוויות, אחידות מבנית וכפתור השליחה |
+| A | נגישות: בדיקת axe-core, הפרות בדרגת serious או critical |
+| V | ערכים תקינים ולא תקינים לכל כלל תקינות, כולל מקרי קצה |
+| B | התנהגות: כפתור מושבת, כל שדה חובה בנפרד, שדות מותנים והמעברים ביניהם, ניווט בממשק הרב-שלבי ומסך הסיכום |
+| U | ערכים שהמפרט מתיר ורק כלל שלא התבקש היה דוחה אותם |
 
 ### 6.4 המדדים (לכל הרצה)
 
@@ -182,9 +194,9 @@ Error text = a linked element that is visible and non-empty, excluding a hint wh
 
 def section_cost(runs):
     L = ["## 7. עלות השימוש במודל", "",
-         "המחירים (דולר למיליון טוקנים, API רגיל): " +
-         "; ".join(f"`{m}` – קלט ${p[0]:.2f}, פלט ${p[1]:.2f}" for m, p in config.PRICES.items()) + ". "
-         "העלות מחושבת מתוך שדה `usage` שהחזיר ה-API לכל קריאה. טוקני החשיבה כלולים בטוקני הפלט.", ""]
+         "המחירים בדולרים למיליון טוקנים (API רגיל): " +
+         ", ".join(f"`{m}` קלט ${p[0]:.2f} ופלט ${p[1]:.2f}" for m, p in config.PRICES.items()) + ". "
+         "העלות מחושבת משדה `usage` שה-API החזיר בכל קריאה. טוקני החשיבה כלולים בטוקני הפלט.", ""]
     by = collections.defaultdict(list)
     for r in runs: by[(r["meta"]["model_requested"], r["meta"]["scenario"], r["meta"]["approach"])].append(r["meta"])
     L += ["| מודל | תרחיש | גישה | n | טוקני קלט (ממוצע) | טוקני פלט (ממוצע) | מתוכם חשיבה (ממוצע) | עלות כוללת |",
@@ -197,7 +209,7 @@ def section_cost(runs):
         th = statistics.mean(((x["usage"].get("output_tokens_details") or {}).get("thinking_tokens") or 0) for x in ms)
         c = sum(x["cost_usd"] for x in ms); tot[m] += c
         L.append(f"| `{m}` | {s} | {a} | {len(ms)} | {inp:,.0f} | {out:,.0f} | {th:,.0f} | {fmt_usd(c)} |")
-    L += [""] + [f"- **סה\"כ `{m}`:** {fmt_usd(c)}" for m, c in tot.items()] + [f"- **סה\"כ הניסוי:** {fmt_usd(sum(tot.values()))}", ""]
+    L += [""] + [f"- סה\"כ `{m}`: {fmt_usd(c)}" for m, c in tot.items()] + [f"- סה\"כ הניסוי: {fmt_usd(sum(tot.values()))}", ""]
     return L
 
 
@@ -211,8 +223,8 @@ def section_equivalence(runs):
                     for m in {r["meta"]["model_requested"] for r in runs})
     fmt = {ap: sorted({"format" in r["req"]["output_config"] for r in runs if r["meta"]["approach"] == ap}) for ap in config.APPROACHES}
     ok = lambda b: "כן" if b else "**לא**"
-    L = ["## 8. האם גישה B הופעלה בתנאים שקולים לשאר הגישות", "",
-         "בדיקה אוטומטית על כל גופי הבקשות שנשלחו:", "",
+    L = ["## 8. האם גישות הסכמה (B1 ו-B2) הופעלו בתנאים שקולים לשאר הגישות", "",
+         "הסקריפט משווה בין גופי כל הבקשות שנשלחו:", "",
          "| תנאי | זהה בכל ההרצות? |", "|---|---|",
          f"| אותו endpoint ואותו SDK (Messages API) | {ok(len({r['meta']['sdk'] for r in runs}) == 1)} |",
          f"| אותו מודל בתוך כל מודל שנבדק | {ok(per_model)} |",
@@ -221,16 +233,16 @@ def section_equivalence(runs):
          f"| אותה הודעת `system` | {ok(same['system'])} |",
          f"| פרמטרי דגימה בברירת מחדל (לא נשלחו) | {ok(not any(k in r['req'] for r in runs for k in ('temperature', 'top_p', 'top_k')))} |",
          f"| שדות הבקשה | {', '.join('`' + '`, `'.join(k) + '`' for k in keys)} |", "",
-         "**ההבדל היחיד בין הבקשות הוא תוכן הודעת המשתמש ו-`output_config.format`:** " +
+         "ההבדל היחיד בין הבקשות הוא תוכן הודעת המשתמש והשדה `output_config.format`. השדה נשלח רק בחלק מהגישות: " +
          ", ".join(f"{ap}: {'נשלח' if fmt[ap] == [True] else 'לא נשלח' if fmt[ap] == [False] else 'מעורב'}" for ap in config.APPROACHES if fmt[ap]) + ".", "",
-         "**משמעות `output_config.format`:** בגישות B1 ו-B2 ה-API מגביל את הפענוח בצד השרת כך שהפלט תואם לסכמה "
-         "(Structured Outputs), כלומר זהו מנגנון הגבלת הפענוח שתואר בסעיף 5.2. זה ההבדל המכוון בין הגישות, ולא "
-         "הבדל בתנאי ההרצה. בגישות A ו-C המודל מייצר טקסט חופשי, והקוד מחולץ ממנו בביטוי רגולרי קבוע.", "",
-         "**ההבדלים שאינם במנגנון היצירה, ושיש לקחת בחשבון בפרשנות:**", "",
-         "- **אורך ההקשר:** הקלט של C ושל B1/B2 ארוך מזה של A, כי הוא כולל את תיעוד הספרייה או את הסכמה (ראו סעיף 4).",
-         "- **קוד שנכתב מראש:** B1, B2 ו-C נשענות על `ds.js` (ו-B1/B2 גם על `renderer.js`), ו-A לא. לכן ההשוואה בין A "
-         "לשאר הגישות היא השוואה בין מערכות שלמות, וההשוואות B1↔B2 (ייצוג בלבד) ו-B2↔C (מנגנון בלבד, אותה תשתית) "
-         "הן ההשוואות המבוקרות.", ""]
+         "כשהשדה `output_config.format` נשלח (B1 ו-B2), ה-API מגביל את הפענוח בצד השרת כך שהפלט תואם לסכמה "
+         "(Structured Outputs). זה מנגנון הגבלת הפענוח שתואר בסעיף 5.2, והוא ההבדל המכוון בין הגישות ולא הבדל "
+         "בתנאי ההרצה. בהנחיה החופשית וב-Grounding המודל מייצר טקסט חופשי, והקוד מחולץ ממנו בביטוי רגולרי קבוע.", "",
+         "יש שני הבדלים נוספים שלא קשורים למנגנון היצירה, וצריך לזכור אותם כשמפרשים את התוצאות. הראשון הוא אורך "
+         "ההקשר: הקלט של C ושל B1/B2 ארוך מזה של A, כי הוא כולל את תיעוד הספרייה או את הסכמה (ראו סעיף 4). השני "
+         "הוא קוד שנכתב מראש: B1, B2 ו-C נשענות על `ds.js` (ו-B1/B2 גם על `renderer.js`), ו-A לא. לכן ההשוואה בין A "
+         "לשאר הגישות היא השוואה בין מערכות שלמות, וההשוואות המבוקרות הן B1 מול B2 (רק הייצוג משתנה) ו-B2 מול C "
+         "(רק המנגנון משתנה, על אותה תשתית).", ""]
     return L
 
 
@@ -238,13 +250,13 @@ def write(runs_dir=None, results_dir=None, eval_env=None):
     runs_dir = runs_dir or os.path.join(ROOT, "runs"); results_dir = results_dir or os.path.join(ROOT, "results")
     runs = load_runs(runs_dir)
     if not runs: return
-    L = ["# פרטי שחזור הניסוי", "", "הקובץ נוצר אוטומטית מיומני ההרצה (`repro.py`). כל ערך בו נקרא מקבצי "
-         "`request.json` ו-`meta.json` של ההרצות, ולא הוזן ידנית.", ""]
+    L = ["# פרטי שחזור הניסוי", "", "הסקריפט `repro.py` יוצר את הקובץ הזה מיומני ההרצה. כל ערך בו נקרא מקבצי "
+         "`request.json` ו-`meta.json` של ההרצות ולא הוזן ידנית.", "", LEGEND, ""]
     for f in (section_models, section_dates, section_params, section_interface, section_schemas):
         L += f(runs)
     L += [ALGO]
     if eval_env:
-        L += ["**סביבת הבודק:** " + ", ".join(f"{k} {v}" for k, v in eval_env.items()) + ".", ""]
+        L += ["סביבת הבודק: " + ", ".join(f"{k} {v}" for k, v in eval_env.items()) + ".", ""]
     L += section_cost(runs) + section_equivalence(runs)
     os.makedirs(results_dir, exist_ok=True)
     open(os.path.join(results_dir, "reproducibility.md"), "w", encoding="utf-8").write("\n".join(L))
