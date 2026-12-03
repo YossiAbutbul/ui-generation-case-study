@@ -1,0 +1,39 @@
+{
+  "model": "claude-sonnet-5-5",
+  "scenario": "s3_wizard",
+  "approach": "C",
+  "run": 4,
+  "status": "ok",
+  "started_utc": "2026-12-03T12:34:04.727677+00:00",
+  "latency_s": 4.25,
+  "model_requested": "claude-sonnet-5-5",
+  "model_returned": "claude-sonnet-5-5",
+  "effort": "medium",
+  "max_tokens": 32000,
+  "sampling": "defaults (temperature/top_p/top_k not sent)",
+  "stop_reason": "end_turn",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 3000,
+    "output_tokens": 765,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "cost_usd": 0.01365,
+  "generated_text_chars": 1576,
+  "generated_text_lines": 47,
+  "request_id": "req_011CheoM1WNk7z4EbBjZheg6",
+  "sdk": "2.16.0",
+  "python": "3.13.1",
+  "os": "Windows-11-10.0.26300-SP0"
+}

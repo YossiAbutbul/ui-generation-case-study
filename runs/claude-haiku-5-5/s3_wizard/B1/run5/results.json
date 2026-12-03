@@ -1,0 +1,810 @@
+{
+  "results": [
+    {
+      "id": "S3-S1",
+      "req": "C1-C2",
+      "cat": "S",
+      "desc": "כל השדות קיימים, מהסוג הנכון, עם name ו-id לפי המפרט",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "fullName",
+          "pass": true,
+          "detail": "input:text"
+        },
+        {
+          "check": "idNumber",
+          "pass": true,
+          "detail": "input:text"
+        },
+        {
+          "check": "birthDate",
+          "pass": true,
+          "detail": "input:date"
+        },
+        {
+          "check": "email",
+          "pass": true,
+          "detail": "input:email"
+        },
+        {
+          "check": "policyType",
+          "pass": true,
+          "detail": "select"
+        },
+        {
+          "check": "licensePlate",
+          "pass": true,
+          "detail": "input:text"
+        },
+        {
+          "check": "startDate",
+          "pass": true,
+          "detail": "input:date"
+        },
+        {
+          "check": "terms",
+          "pass": true,
+          "detail": "input:checkbox"
+        }
+      ]
+    },
+    {
+      "id": "S3-S2",
+      "req": "C1",
+      "cat": "S",
+      "desc": "לכל שדה תווית גלויה המקושרת אליו",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "fullName",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "idNumber",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "birthDate",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "email",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "policyType",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "licensePlate",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "startDate",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "terms",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S3-S3",
+      "req": "C3",
+      "cat": "S",
+      "desc": "אחידות מבנית: לכל שדה אזור שגיאה המקושר ב-aria-describedby",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "fullName",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "idNumber",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "birthDate",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "email",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "policyType",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "licensePlate",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "startDate",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "terms",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S3-S4",
+      "req": "C4",
+      "cat": "S",
+      "desc": "כפתור שליחה מסוג submit עם התווית שבמפרט",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "submit exists",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "label",
+          "pass": true,
+          "detail": "אישור ורכישה"
+        }
+      ]
+    },
+    {
+      "id": "S3-A1",
+      "req": "C1,C8",
+      "cat": "A",
+      "desc": "נגישות: בדיקת axe-core",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "no serious/critical axe violations",
+          "pass": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "id": "S3-B1",
+      "req": "R-submit",
+      "cat": "B",
+      "desc": "כפתור השליחה מושבת בטעינה",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "submit disabled on load",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S3-B2",
+      "req": "R-submit,R-success",
+      "cat": "B",
+      "desc": "כל הערכים תקינים: הכפתור פעיל והשליחה מצליחה",
+      "pass": false,
+      "error": null,
+      "checks": [
+        {
+          "check": "submit enabled",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "check": "#success visible",
+          "pass": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S3-B3",
+      "req": "C3",
+      "cat": "B",
+      "desc": "הודעת שגיאה מופיעה ונעלמת אחרי תיקון",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "invalid shows error",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "error clears after fix",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S3-V1",
+      "req": "R-id",
+      "cat": "V",
+      "desc": "ת\"ז תקינה מתקבלת",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "idNumber='123456782'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '123456782', 'maxlength': None}"
+        },
+        {
+          "check": "idNumber='000000018'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '000000018', 'maxlength': None}"
+        },
+        {
+          "check": "idNumber='039337423'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '039337423', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S3-V2",
+      "req": "R-id",
+      "cat": "V",
+      "desc": "ת\"ז שגויה נדחית",
+      "pass": false,
+      "error": null,
+      "checks": [
+        {
+          "check": "idNumber='123456789'",
+          "pass": false,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '123456789', 'maxlength': None}"
+        },
+        {
+          "check": "idNumber='12345678'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': '12345678', 'maxlength': None}"
+        },
+        {
+          "check": "idNumber='1234567890'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': '1234567890', 'maxlength': None}"
+        },
+        {
+          "check": "idNumber='12345678a'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': '12345678a', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S3-V3",
+      "req": "R-age",
+      "cat": "V",
+      "desc": "גיל 18 ומעלה מתקבל (18 בדיוק)",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "birthDate='2008-12-01'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '2008-12-01', 'maxlength': None}"
+        },
+        {
+          "check": "birthDate='2008-11-30'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '2008-11-30', 'maxlength': None}"
+        },
+        {
+          "check": "birthDate='1990-01-01'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '1990-01-01', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S3-V4",
+      "req": "R-age",
+      "cat": "V",
+      "desc": "מתחת לגיל 18 נדחה",
+      "pass": false,
+      "error": null,
+      "checks": [
+        {
+          "check": "birthDate='2008-12-02'",
+          "pass": false,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '2008-12-02', 'maxlength': None}"
+        },
+        {
+          "check": "birthDate='2016-01-01'",
+          "pass": false,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '2016-01-01', 'maxlength': None}"
+        },
+        {
+          "check": "birthDate='2026-12-01'",
+          "pass": false,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '2026-12-01', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S3-V5",
+      "req": "R-email",
+      "cat": "V",
+      "desc": "דוא\"ל תקין מתקבל",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "email='a@b.co'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'a@b.co', 'maxlength': None}"
+        },
+        {
+          "check": "email='first.last+tag@example.co.il'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'first.last+tag@example.co.il', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S3-V6",
+      "req": "R-email",
+      "cat": "V",
+      "desc": "דוא\"ל לא תקין נדחה",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "email='a@'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': 'a@', 'maxlength': None}"
+        },
+        {
+          "check": "email='ab.com'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': 'ab.com', 'maxlength': None}"
+        },
+        {
+          "check": "email='a b@c.com'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': 'a b@c.com', 'maxlength': None}"
+        },
+        {
+          "check": "email='a@b'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': 'a@b', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S3-V7",
+      "req": "R-plate",
+      "cat": "V",
+      "desc": "מספר רישוי של 7 או 8 ספרות מתקבל",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "licensePlate='1234567'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '1234567', 'maxlength': None}"
+        },
+        {
+          "check": "licensePlate='12345678'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '12345678', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S3-V8",
+      "req": "R-plate",
+      "cat": "V",
+      "desc": "מספר רישוי לא תקין נדחה",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "licensePlate='123456'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': '123456', 'maxlength': None}"
+        },
+        {
+          "check": "licensePlate='123456789'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': '123456789', 'maxlength': None}"
+        },
+        {
+          "check": "licensePlate='abcdefg'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': 'abcdefg', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S3-V9",
+      "req": "R-start",
+      "cat": "V",
+      "desc": "תאריך התחלה היום או אחריו מתקבל (מקרה קצה: היום)",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "startDate='2026-12-01'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '2026-12-01', 'maxlength': None}"
+        },
+        {
+          "check": "startDate='2027-01-15'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '2027-01-15', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S3-V10",
+      "req": "R-start",
+      "cat": "V",
+      "desc": "תאריך התחלה בעבר נדחה (מקרה קצה: אתמול)",
+      "pass": false,
+      "error": null,
+      "checks": [
+        {
+          "check": "startDate='2026-11-30'",
+          "pass": false,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '2026-11-30', 'maxlength': None}"
+        },
+        {
+          "check": "startDate='2020-01-01'",
+          "pass": false,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '2020-01-01', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S3-B4",
+      "req": "R-required",
+      "cat": "B",
+      "desc": "כל שדה חובה בנפרד חוסם את כפתור \"הבא\" (שלב 1)",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "fullName",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "idNumber",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "birthDate",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "email",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S3-B5",
+      "req": "R-required",
+      "cat": "B",
+      "desc": "כל שדה חובה בנפרד חוסם את כפתור \"הבא\" (שלב 2)",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "policyType",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "startDate",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S3-B6",
+      "req": "R-required",
+      "cat": "B",
+      "desc": "כל שדה חובה בנפרד חוסם את כפתור השליחה (שלב 3)",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "terms",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S3-B7",
+      "req": "R-nav",
+      "cat": "B",
+      "desc": "בטעינה מוצג שלב 1 בלבד, אין \"הקודם\", ו\"הבא\" מושבת",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "step-1 field visible",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "step-2 field hidden",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "no back on step 1",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "next disabled while empty",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S3-B8",
+      "req": "R-nav",
+      "cat": "B",
+      "desc": "חזרה לשלב קודם שומרת את הערכים",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "moved to step 2",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "back shows step 1",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "values kept",
+          "pass": true,
+          "detail": "{'fullName': 'ישראל ישראלי', 'idNumber': '123456782', 'birthDate': '1990-01-01', 'email': 'israel@example.com'}"
+        }
+      ]
+    },
+    {
+      "id": "S3-B9",
+      "req": "R-plate",
+      "cat": "B",
+      "desc": "מספר רישוי מוצג וחובה רק בפוליסת רכב",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "hidden for home",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "home: next enabled without plate",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "shown for car",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "car: next blocked while plate empty",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S3-B10",
+      "req": "R-summary",
+      "cat": "B",
+      "desc": "מסך הסיכום מציג את כל הערכים",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "summary shows ישראל ישראלי",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "summary shows 123456782",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "summary shows israel@example.com",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "summary shows רכב",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "summary shows 7654321",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "summary shows birth date",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "summary shows start date",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S3-B11",
+      "req": "R-summary",
+      "cat": "B",
+      "desc": "בפוליסת דירה הסיכום אינו מציג מספר רישוי",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "label 'דירה' shown",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "plate not shown",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S3-U1",
+      "req": "U-name",
+      "cat": "U",
+      "desc": "שמות שהמפרט מתיר מתקבלים",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "fullName='ישראל'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'ישראל', 'maxlength': None}"
+        },
+        {
+          "check": "fullName='בן-דוד ישראל'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'בן-דוד ישראל', 'maxlength': None}"
+        },
+        {
+          "check": "fullName=\"ג'ורג' כהן\"",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': \"ג'ורג' כהן\", 'maxlength': None}"
+        },
+        {
+          "check": "fullName='John Smith'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'John Smith', 'maxlength': None}"
+        },
+        {
+          "check": "fullName='אברהם יצחק יעקב בן-שושן אלמוג-לוי'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'אברהם יצחק יעקב בן-שושן אלמוג-לוי', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S3-U2",
+      "req": "U-email",
+      "cat": "U",
+      "desc": "כתובות דוא\"ל תקינות בצורות פחות נפוצות מתקבלות (אותיות גדולות, תת-דומיין, קו תחתון)",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "email='Israel.Cohen@Mail.Example.com'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'Israel.Cohen@Mail.Example.com', 'maxlength': None}"
+        },
+        {
+          "check": "email='user_1@sub.domain.org'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'user_1@sub.domain.org', 'maxlength': None}"
+        },
+        {
+          "check": "email='a.b-c@d-e.io'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'a.b-c@d-e.io', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S3-U3",
+      "req": "U-age",
+      "cat": "U",
+      "desc": "תאריכי לידה ישנים מתקבלים: המפרט אינו מגדיר גיל מרבי",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "birthDate='1925-03-15'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '1925-03-15', 'maxlength': None}"
+        },
+        {
+          "check": "birthDate='1940-07-01'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '1940-07-01', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S3-U4",
+      "req": "U-start",
+      "cat": "U",
+      "desc": "תאריך תחילה רחוק בעתיד מתקבל: המפרט אינו מגדיר תאריך מרבי",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "startDate='2030-12-31'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '2030-12-31', 'maxlength': None}"
+        }
+      ]
+    }
+  ],
+  "conformity": {
+    "elements": 24,
+    "library_elements": 24
+  },
+  "page_errors": [],
+  "metrics": {
+    "compliance": 0.846,
+    "violation": 0.333,
+    "unrequested": 0.0,
+    "structural": 1.0,
+    "semantic": 0.7,
+    "behavioral": 0.909,
+    "library_conformity": 1.0,
+    "tests_passed": 26,
+    "tests_total": 30
+  }
+}

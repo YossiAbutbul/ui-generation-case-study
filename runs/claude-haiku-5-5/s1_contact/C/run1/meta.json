@@ -1,0 +1,39 @@
+{
+  "model": "claude-haiku-5-5",
+  "scenario": "s1_contact",
+  "approach": "C",
+  "run": 1,
+  "status": "ok",
+  "started_utc": "2026-12-03T12:03:25.943017+00:00",
+  "latency_s": 4.63,
+  "model_requested": "claude-haiku-5-5",
+  "model_returned": "claude-haiku-5-5",
+  "effort": "medium",
+  "max_tokens": 32000,
+  "sampling": "defaults (temperature/top_p/top_k not sent)",
+  "stop_reason": "end_turn",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 2465,
+    "output_tokens": 1111,
+    "output_tokens_details": {
+      "thinking_tokens": 553
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  },
+  "cost_usd": 0.000802,
+  "generated_text_chars": 1249,
+  "generated_text_lines": 63,
+  "request_id": "req_011Chem1U2XvbA9r186qXSLg",
+  "sdk": "2.16.0",
+  "python": "3.13.1",
+  "os": "Windows-11-10.0.26300-SP0"
+}

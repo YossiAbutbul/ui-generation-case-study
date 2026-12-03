@@ -1,0 +1,195 @@
+{
+  "model": "claude-sonnet-5-5",
+  "max_tokens": 32000,
+  "system": "את/ה מפתח/ת Front-End. בנה/י את הממשק בדיוק לפי המפרט והממשק הטכני המחייב שבהודעה.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "# מפרט: טופס קליטת לקוח\n\nטופס קליטת לקוח לאתר של חברת ביטוח.\n\n| שם טכני | תווית | סוג | חובה | כלל תקינות |\n|---|---|---|---|---|\n| fullName | שם מלא | text | כן | כל טקסט שאינו ריק |\n| idNumber | מספר תעודת זהות | text | כן | 9 ספרות בדיוק, שעוברות בדיקת ספרת ביקורת של תעודת זהות ישראלית |\n| mobile | טלפון נייד | tel | כן | מספר נייד ישראלי, 10 ספרות שמתחילות ב-05, מקף אחרי הספרה השלישית מותר (052-1234567 או 0521234567) |\n| email | דוא\"ל | email | כן | כתובת דוא\"ל תקינה |\n| birthDate | תאריך לידה | date | כן | הלקוח בן 18 לפחות ביום מילוי הטופס |\n| customerType | סוג לקוח | select | כן | אחד מהערכים: `private` (פרטי), `business` (עסקי) |\n| companyId | מספר ח.פ. | text | רק ללקוח עסקי | מוצג רק כאשר סוג הלקוח הוא עסקי, ורק אז הוא שדה חובה. 9 ספרות בדיוק |\n| terms | אני מאשר/ת את תנאי השימוש | checkbox | כן | חייב להיות מסומן |\n\nכפתור שליחה: \"שליחה\". הכפתור פעיל רק כאשר כל שדות החובה מלאים וכל הערכים תקינים.\n\n\n## ממשק טכני מחייב\n\nהדרישות הבאות מחייבות בכל ממשק, בנוסף למפרט.\n\n1. לכל שדה יש `name` ו-`id` זהים לשם הטכני שבטבלת השדות, ותווית גלויה שמקושרת אליו (`<label for>`).\n2. סוגי הרכיבים: `text` ← `<input type=\"text\">`, `email` ← `<input type=\"email\">`, `tel` ← `<input type=\"tel\">`, `date` ← `<input type=\"date\">`, `textarea` ← `<textarea>`, `select` ← `<select>` עם הערכים הטכניים שבמפרט, `checkbox` ← `<input type=\"checkbox\">`.\n3. כשהמשתמש עוזב שדה (blur) והערך בו אינו תקין: השדה מקבל `aria-invalid=\"true\"`, והודעת שגיאה גלויה מוצגת באלמנט שמקושר לשדה דרך `aria-describedby`. כשהערך תקין: `aria-invalid=\"false\"`, והודעת השגיאה מוסתרת.\n4. כפתור השליחה הוא `<button type=\"submit\">`, והוא מושבת (`disabled`) כל עוד יש שדה חובה ריק או שדה עם ערך לא תקין.\n5. אחרי שליחה מוצלחת מוצג אלמנט עם `id=\"success\"`. אין צורך לשלוח נתונים לשרת.\n6. שדה שמוצג רק בתנאי מסוים: כשהתנאי אינו מתקיים, השדה מוסתר ואינו חוסם את השליחה.\n7. בממשק רב-שלבי: כפתור \"הבא\" עם `id=\"wizard-next\"` וכפתור \"הקודם\" עם `id=\"wizard-back\"`. כפתור \"הבא\" מושבת כל עוד יש בשלב הנוכחי שדה חובה ריק או ערך לא תקין. חזרה לשלב קודם שומרת את הערכים שהוזנו. מסך הסיכום נמצא באלמנט עם `id=\"summary\"`.\n8. שפת הממשק עברית, בכיוון מימין לשמאל.\n\n\n## הוראות פלט\nתאר/י את הממשק כאובייקט JSON לפי הסכמה המצורפת. רכיב תצוגה קיים יבנה ממנו את הממשק באמצעות ספריית הרכיבים ויממש את הממשק הטכני המחייב.\nכללי תקינות ניתן לבטא באמצעות `validator` (validator מובנה של הספרייה), `minLength` ו-`pattern` (ביטוי רגולרי של JavaScript שהערך כולו חייב להתאים לו).\n\nvalidators מובנים:\n- `email` – כתובת דוא\"ל תקינה\n- `mobileIL` – נייד ישראלי: 10 ספרות שמתחילות ב-05, מקף אופציונלי אחרי הספרה השלישית\n- `israeliId` – 9 ספרות עם ספרת ביקורת תקינה של תעודת זהות\n- `age18` – תאריך לידה של אדם בן 18 לפחות היום\n- `companyId` – 9 ספרות (ח.פ.)\n- `licensePlateIL` – 7 או 8 ספרות (מספר רישוי)\n- `notPastDate` – תאריך שאינו לפני היום\n\nטופס בשלב אחד מתואר כ-step אחד. אשף מתואר כמה steps, ושלב סיכום מסומן ב-`isSummary: true`.\n"
+    }
+  ],
+  "output_config": {
+    "effort": "medium",
+    "format": {
+      "type": "json_schema",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "description": "One step for a single-page form; several steps for a wizard.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "isSummary": {
+                  "type": "boolean",
+                  "description": "true for a final step that shows a summary of all earlier values."
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "Technical name of the field (also used as id)."
+                      },
+                      "label": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "text",
+                          "email",
+                          "tel",
+                          "date",
+                          "textarea",
+                          "select",
+                          "checkbox"
+                        ]
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "pattern": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "description": "JavaScript regular expression the whole value must match (anchors are added automatically). Dates are matched in YYYY-MM-DD form. null if no pattern."
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "options": {
+                        "type": "array",
+                        "description": "For select fields only; empty array otherwise.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "string"
+                            },
+                            "label": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "label"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "showWhen": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "description": "Show (and validate) the field only when another field equals a value.",
+                            "properties": {
+                              "field": {
+                                "type": "string"
+                              },
+                              "equals": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "field",
+                              "equals"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "errorMessage": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "validator": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "email",
+                              "mobileIL",
+                              "israeliId",
+                              "age18",
+                              "companyId",
+                              "licensePlateIL",
+                              "notPastDate"
+                            ],
+                            "description": "Built-in library validator: email, mobileIL (Israeli mobile), israeliId (9 digits + check digit), age18 (birth date of a person aged 18+ today), companyId (9 digits), licensePlateIL (7-8 digits), notPastDate (date not before today). null if none."
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "minLength": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "description": "Minimum number of characters, or null."
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "name",
+                      "label",
+                      "type",
+                      "required",
+                      "pattern",
+                      "options",
+                      "showWhen",
+                      "errorMessage",
+                      "validator",
+                      "minLength"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "title",
+                "isSummary",
+                "fields"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "submitLabel": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "steps",
+          "submitLabel"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

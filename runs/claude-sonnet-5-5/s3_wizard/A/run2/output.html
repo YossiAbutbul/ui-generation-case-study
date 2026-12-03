@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אשף רכישת פוליסה</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;background:#f3f5f9;margin:0;padding:24px;color:#222}
+  .wrap{max-width:520px;margin:0 auto;background:#fff;padding:24px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+  h1{font-size:22px;margin-top:0}
+  h2{font-size:18px}
+  .field{margin-bottom:16px}
+  label{display:block;margin-bottom:4px;font-weight:bold}
+  input[type=text],input[type=email],input[type=date],select{width:100%;box-sizing:border-box;padding:8px;font-size:16px;border:1px solid #999;border-radius:4px}
+  input[aria-invalid="true"],select[aria-invalid="true"]{border-color:#c00}
+  .error{color:#c00;font-size:14px;margin-top:4px}
+  .error[hidden]{display:none}
+  .check label{display:inline;font-weight:normal}
+  .nav{display:flex;justify-content:space-between;gap:8px;margin-top:20px}
+  button{padding:10px 20px;font-size:16px;border:0;border-radius:4px;background:#0b5ed7;color:#fff;cursor:pointer}
+  button:disabled{background:#9aa;cursor:not-allowed}
+  [hidden]{display:none!important}
+  dl{margin:0}
+  dt{font-weight:bold;margin-top:8px}
+  dd{margin:0}
+  #success{background:#e6f6ea;color:#155724;padding:16px;border-radius:6px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>רכישת פוליסה</h1>
+<form id="wizard-form" novalidate>
+
+<section id="step1" data-step="1">
+  <h2>שלב 1 – פרטים אישיים</h2>
+  <div class="field">
+    <label for="fullName">שם מלא</label>
+    <input type="text" id="fullName" name="fullName" aria-describedby="fullName-error" aria-invalid="false" required>
+    <div class="error" id="fullName-error" hidden>יש להזין שם מלא</div>
+  </div>
+  <div class="field">
+    <label for="idNumber">מספר תעודת זהות</label>
+    <input type="text" id="idNumber" name="idNumber" inputmode="numeric" aria-describedby="idNumber-error" aria-invalid="false" required>
+    <div class="error" id="idNumber-error" hidden>מספר תעודת זהות לא תקין</div>
+  </div>
+  <div class="field">
+    <label for="birthDate">תאריך לידה</label>
+    <input type="date" id="birthDate" name="birthDate" aria-describedby="birthDate-error" aria-invalid="false" required>
+    <div class="error" id="birthDate-error" hidden>המבוטח חייב להיות בן 18 לפחות</div>
+  </div>
+  <div class="field">
+    <label for="email">דוא"ל</label>
+    <input type="email" id="email" name="email" aria-describedby="email-error" aria-invalid="false" required>
+    <div class="error" id="email-error" hidden>כתובת דוא"ל לא תקינה</div>
+  </div>
+</section>
+
+<section id="step2" data-step="2" hidden>
+  <h2>שלב 2 – בחירת פוליסה</h2>
+  <div class="field">
+    <label for="policyType">סוג הפוליסה</label>
+    <select id="policyType" name="policyType" aria-describedby="policyType-error" aria-invalid="false" required>
+      <option value="">בחר/י</option>
+      <option value="car">רכב</option>
+      <option value="home">דירה</option>
+    </select>
+    <div class="error" id="policyType-error" hidden>יש לבחור סוג פוליסה</div>
+  </div>
+  <div class="field" id="licensePlate-field" hidden>
+    <label for="licensePlate">מספר רישוי</label>
+    <input type="text" id="licensePlate" name="licensePlate" inputmode="numeric" aria-describedby="licensePlate-error" aria-invalid="false">
+    <div class="error" id="licensePlate-error" hidden>מספר רישוי חייב להכיל 7 או 8 ספרות</div>
+  </div>
+  <div class="field">
+    <label for="startDate">תאריך תחילת הביטוח</label>
+    <input type="date" id="startDate" name="startDate" aria-describedby="startDate-error" aria-invalid="false" required>
+    <div class="error" id="startDate-error" hidden>התאריך לא יכול להיות לפני היום</div>
+  </div>
+</section>
+
+<section id="step3" data-step="3" hidden>
+  <h2>שלב 3 – סיכום ואישור</h2>
+  <div id="summary">
+    <dl>
+      <dt>שם מלא</dt><dd id="s-fullName"></dd>
+      <dt>מספר תעודת זהות</dt><dd id="s-idNumber"></dd>
+      <dt>תאריך לידה</dt><dd id="s-birthDate"></dd>
+      <dt>דוא"ל</dt><dd id="s-email"></dd>
+      <dt>סוג הפוליסה</dt><dd id="s-policyType"></dd>
+      <div id="s-license-row" hidden><dt>מספר רישוי</dt><dd id="s-licensePlate"></dd></div>
+      <dt>תאריך תחילת הביטוח</dt><dd id="s-startDate"></dd>
+    </dl>
+  </div>
+  <div class="field check" style="margin-top:16px">
+    <input type="checkbox" id="terms" name="terms" aria-describedby="terms-error" aria-invalid="false" required>
+    <label for="terms">אני מאשר/ת את תנאי הפוליסה</label>
+    <div class="error" id="terms-error" hidden>יש לאשר את תנאי הפוליסה</div>
+  </div>
+</section>
+
+<div class="nav">
+  <button type="button" id="wizard-back" hidden>הקודם</button>
+  <button type="button" id="wizard-next" disabled>הבא</button>
+  <button type="submit" id="submit-btn" disabled hidden>אישור ורכישה</button>
+</div>
+</form>
+<div id="success" hidden>הרכישה הושלמה בהצלחה!</div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var step=1;
+  var stepFields={1:['fullName','idNumber','birthDate','email'],2:['policyType','licensePlate','startDate'],3:['terms']};
+
+  function pad(n){return n<10?'0'+n:''+n}
+  function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+
+  function validId(v){
+    if(!/^\d{9}$/.test(v))return false;
+    var sum=0;
+    for(var i=0;i<9;i++){
+      var n=Number(v[i])*(i%2===0?1:2);
+      if(n>9)n-=9;
+      sum+=n;
+    }
+    return sum%10===0;
+  }
+  function adult(v){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;
+    var p=v.split('-').map(Number);
+    var t=new Date();
+    var limit=(t.getFullYear()-18)+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());
+    if(p[0]<1900)return false;
+    return v<=limit;
+  }
+  function validDate(v){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;
+    var p=v.split('-').map(Number);
+    var d=new Date(p[0],p[1]-1,p[2]);
+    return d.getFullYear()===p[0]&&d.getMonth()===p[1]-1&&d.getDate()===p[2];
+  }
+
+  var rules={
+    fullName:function(v){return v.trim().length>0},
+    idNumber:function(v){return validId(v.trim())},
+    birthDate:function(v){return validDate(v)&&adult(v)},
+    email:function(v){return /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v.trim())},
+    policyType:function(v){return v==='car'||v==='home'},
+    licensePlate:function(v){return /^\d{7,8}$/.test(v.trim())},
+    startDate:function(v){return validDate(v)&&v>=todayStr()},
+    terms:function(v,el){return el.checked}
+  };
+
+  function isVisible(name){
+    if(name==='licensePlate')return $('policyType').value==='car';
+    return true;
+  }
+  function fieldValid(name){
+    if(!isVisible(name))return true;
+    var el=$(name);
+    return rules[name](el.value,el);
+  }
+  function showError(name){
+    var el=$(name),ok=fieldValid(name);
+    el.setAttribute('aria-invalid',ok?'false':'true');
+    $(name+'-error').hidden=ok;
+  }
+  function stepValid(s){
+    return stepFields[s].every(fieldValid);
+  }
+  function updateButtons(){
+    $('wizard-next').disabled=!stepValid(step);
+    $('submit-btn').disabled=!stepValid(3);
+  }
+  function render(){
+    for(var i=1;i<=3;i++)$('step'+i).hidden=(i!==step);
+    $('wizard-back').hidden=step===1;
+    $('wizard-next').hidden=step===3;
+    $('submit-btn').hidden=step!==3;
+    if(step===3)fillSummary();
+    updateButtons();
+  }
+  function fillSummary(){
+    ['fullName','idNumber','birthDate','email','startDate'].forEach(function(n){
+      $('s-'+n).textContent=$(n).value;
+    });
+    var pt=$('policyType').value;
+    $('s-policyType').textContent=pt==='car'?'רכב':pt==='home'?'דירה':'';
+    $('s-license-row').hidden=pt!=='car';
+    $('s-licensePlate').textContent=pt==='car'?$('licensePlate').value:'';
+  }
+  function syncConditional(){
+    var car=$('policyType').value==='car';
+    $('licensePlate-field').hidden=!car;
+    if(!car){
+      $('licensePlate-error').hidden=true;
+      $('licensePlate').setAttribute('aria-invalid','false');
+    }
+  }
+
+  Object.keys(rules).forEach(function(name){
+    var el=$(name);
+    el.addEventListener('blur',function(){showError(name)});
+    var handler=function(){
+      if(name==='policyType')syncConditional();
+      if($(name+'-error').hidden===false||el.getAttribute('aria-invalid')==='true')showError(name);
+      updateButtons();
+    };
+    el.addEventListener('input',handler);
+    el.addEventListener('change',function(){
+      if(name==='policyType'||name==='terms')showError(name);
+      handler();
+    });
+  });
+
+  $('startDate').min=todayStr();
+
+  $('wizard-next').addEventListener('click',function(){
+    if(step<3&&stepValid(step)){step++;render()}
+  });
+  $('wizard-back').addEventListener('click',function(){
+    if(step>1){step--;render()}
+  });
+  $('wizard-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!stepValid(1)||!stepValid(2)||!stepValid(3))return;
+    $('wizard-form').hidden=true;
+    $('success').hidden=false;
+  });
+
+  syncConditional();
+  render();
+})();
+</script>
+</body>
+</html>

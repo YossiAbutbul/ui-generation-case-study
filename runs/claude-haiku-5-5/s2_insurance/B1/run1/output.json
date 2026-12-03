@@ -1,0 +1,104 @@
+{
+  "title": "טופס קליטת לקוח",
+  "steps": [
+    {
+      "title": "פרטי לקוח",
+      "isSummary": false,
+      "fields": [
+        {
+          "name": "fullName",
+          "label": "שם מלא",
+          "type": "text",
+          "required": true,
+          "pattern": "\\S.*",
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "יש להזין שם מלא"
+        },
+        {
+          "name": "idNumber",
+          "label": "מספר תעודת זהות",
+          "type": "text",
+          "required": true,
+          "pattern": "\\d{9}",
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "יש להזין 9 ספרות בדיוק, מספר תעודת זהות תקין"
+        },
+        {
+          "name": "mobile",
+          "label": "טלפון נייד",
+          "type": "tel",
+          "required": true,
+          "pattern": "05\\d-?\\d{7}",
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "יש להזין מספר נייד ישראלי בן 10 ספרות שמתחיל ב-05 (למשל 052-1234567 או 0521234567)"
+        },
+        {
+          "name": "email",
+          "label": "דוא\"ל",
+          "type": "email",
+          "required": true,
+          "pattern": "[^\\s@]+@[^\\s@]+\\.[^\\s@]+",
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "יש להזין כתובת דוא\"ל תקינה"
+        },
+        {
+          "name": "birthDate",
+          "label": "תאריך לידה",
+          "type": "date",
+          "required": true,
+          "pattern": "(19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])",
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "יש להזין תאריך לידה תקין"
+        },
+        {
+          "name": "customerType",
+          "label": "סוג לקוח",
+          "type": "select",
+          "required": true,
+          "pattern": "private|business",
+          "options": [
+            {
+              "value": "private",
+              "label": "פרטי"
+            },
+            {
+              "value": "business",
+              "label": "עסקי"
+            }
+          ],
+          "showWhen": null,
+          "errorMessage": "יש לבחור סוג לקוח"
+        },
+        {
+          "name": "companyId",
+          "label": "מספר ח.פ.",
+          "type": "text",
+          "required": true,
+          "pattern": "\\d{9}",
+          "options": [],
+          "showWhen": {
+            "field": "customerType",
+            "equals": "business"
+          },
+          "errorMessage": "יש להזין מספר ח.פ. בן 9 ספרות בדיוק"
+        },
+        {
+          "name": "terms",
+          "label": "אני מאשר/ת את תנאי השימוש",
+          "type": "checkbox",
+          "required": true,
+          "pattern": null,
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "יש לאשר את תנאי השימוש"
+        }
+      ]
+    }
+  ],
+  "submitLabel": "שליחה"
+}

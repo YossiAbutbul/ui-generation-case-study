@@ -1,0 +1,120 @@
+{
+  "title": "טופס קליטת לקוח",
+  "steps": [
+    {
+      "title": "פרטי לקוח",
+      "isSummary": false,
+      "fields": [
+        {
+          "name": "fullName",
+          "label": "שם מלא",
+          "type": "text",
+          "required": true,
+          "pattern": null,
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "יש להזין שם מלא",
+          "validator": null,
+          "minLength": 1
+        },
+        {
+          "name": "idNumber",
+          "label": "מספר תעודת זהות",
+          "type": "text",
+          "required": true,
+          "pattern": null,
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "מספר תעודת זהות אינו תקין",
+          "validator": "israeliId",
+          "minLength": null
+        },
+        {
+          "name": "mobile",
+          "label": "טלפון נייד",
+          "type": "tel",
+          "required": true,
+          "pattern": null,
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "מספר טלפון נייד אינו תקין",
+          "validator": "mobileIL",
+          "minLength": null
+        },
+        {
+          "name": "email",
+          "label": "דוא\"ל",
+          "type": "email",
+          "required": true,
+          "pattern": null,
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "כתובת דוא\"ל אינה תקינה",
+          "validator": "email",
+          "minLength": null
+        },
+        {
+          "name": "birthDate",
+          "label": "תאריך לידה",
+          "type": "date",
+          "required": true,
+          "pattern": null,
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "יש להיות בן 18 לפחות",
+          "validator": "age18",
+          "minLength": null
+        },
+        {
+          "name": "customerType",
+          "label": "סוג לקוח",
+          "type": "select",
+          "required": true,
+          "pattern": null,
+          "options": [
+            {
+              "value": "private",
+              "label": "פרטי"
+            },
+            {
+              "value": "business",
+              "label": "עסקי"
+            }
+          ],
+          "showWhen": null,
+          "errorMessage": "יש לבחור סוג לקוח",
+          "validator": null,
+          "minLength": null
+        },
+        {
+          "name": "companyId",
+          "label": "מספר ח.פ.",
+          "type": "text",
+          "required": true,
+          "pattern": null,
+          "options": [],
+          "showWhen": {
+            "field": "customerType",
+            "equals": "business"
+          },
+          "errorMessage": "מספר ח.פ. חייב להכיל 9 ספרות",
+          "validator": "companyId",
+          "minLength": null
+        },
+        {
+          "name": "terms",
+          "label": "אני מאשר/ת את תנאי השימוש",
+          "type": "checkbox",
+          "required": true,
+          "pattern": null,
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "יש לאשר את תנאי השימוש",
+          "validator": null,
+          "minLength": null
+        }
+      ]
+    }
+  ],
+  "submitLabel": "שליחה"
+}

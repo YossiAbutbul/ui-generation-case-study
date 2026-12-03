@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>רכישת פוליסה</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f5f9;
+      margin: 0;
+      padding: 24px 12px;
+      color: #1d2433;
+    }
+
+    .card {
+      max-width: 560px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      font-size: 22px;
+      margin: 0 0 6px;
+    }
+
+    #step-indicator {
+      color: #5a6478;
+      font-size: 14px;
+      margin: 0 0 20px;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin: 0 0 16px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #b9c2d0;
+      border-radius: 8px;
+      font-size: 16px;
+      background: #fff;
+      color: #1d2433;
+    }
+
+    input:focus,
+    select:focus,
+    button:focus {
+      outline: 3px solid #9bb8ff;
+      outline-offset: 2px;
+    }
+
+    input[aria-invalid="true"],
+    select[aria-invalid="true"] {
+      border-color: #c62828;
+      background: #fff5f5;
+    }
+
+    .error {
+      color: #c62828;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+    }
+
+    .checkbox-row label {
+      display: inline;
+      margin: 0;
+      font-weight: normal;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .buttons .primary {
+      margin-inline-start: auto;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #1e5eff;
+      color: #fff;
+    }
+
+    button:disabled {
+      background: #b9c2d0;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: #e8ecf3;
+      color: #1d2433;
+    }
+
+    button.secondary:disabled {
+      background: #f0f2f6;
+      color: #8a94a6;
+    }
+
+    dl.summary-list {
+      margin: 0 0 8px;
+      border: 1px solid #e1e6ef;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    dl.summary-list .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-bottom: 1px solid #e1e6ef;
+    }
+
+    dl.summary-list .row:last-child {
+      border-bottom: none;
+    }
+
+    dl.summary-list dt {
+      color: #5a6478;
+    }
+
+    dl.summary-list dd {
+      margin: 0;
+      font-weight: bold;
+      word-break: break-word;
+      text-align: left;
+      direction: ltr;
+    }
+
+    #success {
+      background: #e6f6ea;
+      color: #1b5e20;
+      padding: 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      text-align: center;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>רכישת פוליסת ביטוח</h1>
+    <p id="step-indicator" aria-live="polite"></p>
+
+    <form id="wizard-form" novalidate>
+
+      <!-- שלב 1: פרטים אישיים -->
+      <section id="step-1" aria-labelledby="title-1" hidden>
+        <h2 id="title-1">פרטים אישיים</h2>
+
+        <div class="field">
+          <label for="fullName">שם מלא</label>
+          <input type="text" id="fullName" name="fullName" aria-required="true" aria-invalid="false" aria-describedby="err-fullName" autocomplete="name">
+          <div class="error" id="err-fullName" hidden></div>
+        </div>
+
+        <div class="field">
+          <label for="idNumber">מספר תעודת זהות</label>
+          <input type="text" id="idNumber" name="idNumber" inputmode="numeric" aria-required="true" aria-invalid="false" aria-describedby="err-idNumber">
+          <div class="error" id="err-idNumber" hidden></div>
+        </div>
+
+        <div class="field">
+          <label for="birthDate">תאריך לידה</label>
+          <input type="date" id="birthDate" name="birthDate" aria-required="true" aria-invalid="false" aria-describedby="err-birthDate">
+          <div class="error" id="err-birthDate" hidden></div>
+        </div>
+
+        <div class="field">
+          <label for="email">דוא"ל</label>
+          <input type="email" id="email" name="email" aria-required="true" aria-invalid="false" aria-describedby="err-email" autocomplete="email">
+          <div class="error" id="err-email" hidden></div>
+        </div>
+
+        <div class="buttons">
+          <button type="button" id="wizard-next" class="primary" disabled>הבא</button>
+        </div>
+      </section>
+
+      <!-- שלב 2: בחירת פוליסה -->
+      <section id="step-2" aria-labelledby="title-2" hidden>
+        <h2 id="title-2">בחירת פוליסה</h2>
+
+        <div class="field">
+          <label for="policyType">סוג הפוליסה</label>
+          <select id="policyType" name="policyType" aria-required="true" aria-invalid="false" aria-describedby="err-policyType">
+            <option value="">בחר/י סוג פוליסה</option>
+            <option value="car">רכב</option>
+            <option value="home">דירה</option>
+          </select>
+          <div class="error" id="err-policyType" hidden></div>
+        </div>
+
+        <div class="field" id="field-licensePlate" hidden>
+          <label for="licensePlate">מספר רישוי</label>
+          <input type="text" id="licensePlate" name="licensePlate" inputmode="numeric" aria-required="true" aria-invalid="false" aria-describedby="err-licensePlate">
+          <div class="error" id="err-licensePlate" hidden></div>
+        </div>
+
+        <div class="field">
+          <label for="startDate">תאריך תחילת הביטוח</label>
+          <input type="date" id="startDate" name="startDate" aria-required="true" aria-invalid="false" aria-describedby="err-startDate">
+          <div class="error" id="err-startDate" hidden></div>
+        </div>
+
+        <div class="buttons">
+          <button type="button" id="wizard-back" class="secondary">הקודם</button>
+          <button type="button" id="wizard-next" class="primary" disabled>הבא</button>
+        </div>
+      </section>
+
+      <!-- שלב 3: סיכום ואישור -->
+      <section id="summary" aria-labelledby="title-3" hidden>
+        <h2 id="title-3">סיכום ואישור</h2>
+
+        <dl class="summary-list" id="summary-list"></dl>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="terms" name="terms">
+          <label for="terms">אני מאשר/ת את תנאי הפוליסה</label>
+        </div>
+
+        <div class="buttons">
+          <button type="button" id="wizard-back-3" class="secondary">הקודם</button>
+          <button type="submit" id="submit-btn" class="primary" disabled>אישור ורכישה</button>
+        </div>
+      </section>
+
+    </form>
+
+    <div id="success" role="status" tabindex="-1" hidden>
+      הרכישה בוצעה בהצלחה
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      const $ = id => document.getElementById(id);
+      const pad = n => String(n).padStart(2, '0');
+
+      function ymd(d) {
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+
+      function todayStr() {
+        return ymd(new Date());
+      }
+
+      // התאריך המקסימלי ללידה כך שהמבוטח יהיה בן 18 לפחות היום
+      function maxBirthDateStr() {
+        const now = new Date();
+        return ymd(new Date(now.getFullYear() - 18, now.getMonth(), now.getDate()));
+      }
+
+      function isValidIsraeliId(id) {
+        let sum = 0;
+        for (let i = 0; i < 9; i++) {
+          let d = Number(id[i]) * ((i % 2) + 1);
+          if (d > 9) d -= 9;
+          sum += d;
+        }
+        return sum % 10 === 0;
+      }
+
+      const fields = {
+        fullName: {
+          step: 1,
+          validate: v => v.trim() === '' ? 'יש להזין שם מלא' : ''
+        },
+        idNumber: {
+          step: 1,
+          validate: v => {
+            if (!v) return 'יש להזין מספר תעודת זהות';
+            if (!/^\d{9}$/.test(v)) return 'מספר תעודת זהות חייב להכיל 9 ספרות';
+            if (!isValidIsraeliId(v)) return 'מספר תעודת זהות אינו תקין';
+            return '';
+          }
+        },
+        birthDate: {
+          step: 1,
+          validate: v => {
+            if (!v) return 'יש לבחור תאריך לידה';
+            if (v > maxBirthDateStr()) return 'המבוטח חייב להיות בן 18 לפחות';
+            return '';
+          }
+        },
+        email: {
+          step: 1,
+          validate: v => {
+            if (!v) return 'יש להזין דוא"ל';
+            if (!EMAIL_RE.test(v)) return 'כתובת דוא"ל אינה תקינה';
+            return '';
+          }
+        },
+        policyType: {
+          step: 2,
+          validate: v => (v === 'car' || v === 'home') ? '' : 'יש לבחור סוג פוליסה'
+        },
+        licensePlate: {
+          step: 2,
+          visibleWhen: () => $('policyType').value === 'car',
+          validate: v => {
+            if (!v) return 'יש להזין מספר רישוי';
+            if (!/^\d{7,8}$/.test(v)) return 'מספר רישוי חייב להכיל 7 או 8 ספרות';
+            return '';
+          }
+        },
+        startDate: {
+          step: 2,
+          validate: v => {
+            if (!v) return 'יש לבחור תאריך תחילת ביטוח';
+            if (v < todayStr()) return 'תאריך תחילת הביטוח לא יכול להיות לפני היום';
+            return '';
+          }
+        }
+      };
+
+      const sections = { 1: $('step-1'), 2: $('step-2'), 3: $('summary') };
+      let current = 1;
+
+      function isVisible(name) {
+        const f = fields[name];
+        return !f.visibleWhen || f.visibleWhen();
+      }
+
+      function errorFor(name) {
+        if (!isVisible(name)) return '';
+        return fields[name].validate($(name).value);
+      }
+
+      function setError(name, msg) {
+        const el = $(name);
+        const err = $('err-' + name);
+        el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        err.textContent = msg;
+        err.hidden = !msg;
+      }
+
+      function isStepValid(step) {
+        return Object.keys(fields)
+          .filter(n => fields[n].step === step)
+          .every(n => !errorFor(n));
+      }
+
+      function isAllValid() {
+        return isStepValid(1) && isStepValid(2);
+      }
+
+      function syncLicensePlate() {
+        const show = isVisible('licensePlate');
+        $('field-licensePlate').hidden = !show;
+        if (!show) setError('licensePlate', '');
+      }
+
+      function updateButtons() {
+        if (current < 3) {
+          $('wizard-next').disabled = !isStepValid(current);
+        }
+        $('submit-btn').disabled = !(isAllValid() && $('terms').checked);
+      }
+
+      function renderSummary() {
+        const dl = $('summary-list');
+        dl.textContent = '';
+
+        const rows = [
+          ['שם מלא', $('fullName').value],
+          ['מספר תעודת זהות', $('idNumber').value],
+          ['תאריך לידה', $('birthDate').value],
+          ['דוא"ל', $('email').value],
+          ['סוג הפוליסה', $('policyType').value === 'car' ? 'רכב' : 'דירה']
+        ];
+
+        if ($('policyType').value === 'car') {
+          rows.push(['מספר רישוי', $('licensePlate').value]);
+        }
+
+        rows.push(['תאריך תחילת הביטוח', $('startDate').value]);
+
+        rows.forEach(([label, value]) => {
+          const row = document.createElement('div');
+          row.className = 'row';
+          const dt = document.createElement('dt');
+          const dd = document.createElement('dd');
+          dt.textContent = label;
+          dd.textContent = value;
+          row.appendChild(dt);
+          row.appendChild(dd);
+          dl.appendChild(row);
+        });
+      }
+
+      function showStep(n) {
+        current = n;
+        [1, 2, 3].forEach(i => { sections[i].hidden = i !== n; });
+        $('step-indicator').textContent = 'שלב ' + n + ' מתוך 3';
+        if (n === 3) renderSummary();
+        updateButtons();
+        const first = sections[n].querySelector('input, select');
+        if (first) first.focus();
+      }
+
+      // אימות בעזיבת שדה (blur)
+      Object.keys(fields).forEach(name => {
+        const el = $(name);
+
+        el.addEventListener('blur', () => {
+          if (isVisible(name)) {
+            setError(name, errorFor(name));
+          } else {
+            setError(name, '');
+          }
+          updateButtons();
+        });
+
+        el.addEventListener('input', () => {
+          // ניקוי הודעת שגיאה מיידי כשהערך כבר תקין
+          if (el.getAttribute('aria-invalid') === 'true' && !errorFor(name)) {
+            setError(name, '');
+          }
+          updateButtons();
+        });
+      });
+
+      $('policyType').addEventListener('change', () => {
+        const pt = $('policyType');
+        if (pt.getAttribute('aria-invalid') === 'true' && !errorFor('policyType')) {
+          setError('policyType', '');
+        }
+        syncLicensePlate();
+        updateButtons();
+      });
+
+      $('terms').addEventListener('change', updateButtons);
+
+      $('wizard-next').addEventListener('click', () => {
+        if (current < 3 && isStepValid(current)) {
+          showStep(current + 1);
+        }
+      });
+
+      $('wizard-back').addEventListener('click', () => {
+        if (current > 1) showStep(current - 1);
+      });
+
+      $('wizard-back-3').addEventListener('click', () => {
+        if (current > 1) showStep(current - 1);
+      });
+
+      $('wizard-form').addEventListener('submit', e => {
+        e.preventDefault();
+        if (current !== 3) return;
+        if (!(isAllValid() && $('terms').checked)) return;
+
+        $('wizard-form').hidden = true;
+        const success = $('success');
+        success.hidden = false;
+        success.focus();
+      });
+
+      syncLicensePlate();
+      showStep(1);
+    })();
+  </script>
+</body>
+</html>

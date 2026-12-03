@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יצירת קשר</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; background: #f2f5f9; margin: 0; padding: 24px; color: #1b2a41; }
+  .card { max-width: 520px; margin: 0 auto; background: #fff; padding: 24px 28px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.1); }
+  h1 { margin-top: 0; font-size: 1.5rem; }
+  .field { margin-bottom: 16px; }
+  label { display: block; margin-bottom: 4px; font-weight: bold; }
+  .req { color: #c62828; }
+  input, select, textarea { width: 100%; box-sizing: border-box; padding: 9px 10px; font-size: 1rem; border: 1px solid #9aa5b5; border-radius: 6px; font-family: inherit; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #1e6fd9; }
+  [aria-invalid="true"] { border-color: #c62828; background: #fff6f6; }
+  .error { color: #c62828; font-size: .875rem; margin-top: 4px; }
+  .error[hidden] { display: none; }
+  button { background: #1e6fd9; color: #fff; border: 0; border-radius: 6px; padding: 10px 28px; font-size: 1rem; cursor: pointer; }
+  button:disabled { background: #a9b4c4; cursor: not-allowed; }
+  #success { background: #e6f4ea; color: #1b5e20; padding: 12px; border-radius: 6px; margin-top: 16px; }
+  #success[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>יצירת קשר</h1>
+  <form id="contactForm" novalidate>
+    <div class="field">
+      <label for="fullName">שם מלא <span class="req">*</span></label>
+      <input type="text" id="fullName" name="fullName" required aria-required="true" aria-invalid="false" aria-describedby="fullName-error" autocomplete="name">
+      <div class="error" id="fullName-error" hidden>יש להזין שם מלא</div>
+    </div>
+    <div class="field">
+      <label for="email">דוא"ל <span class="req">*</span></label>
+      <input type="email" id="email" name="email" required aria-required="true" aria-invalid="false" aria-describedby="email-error" autocomplete="email">
+      <div class="error" id="email-error" hidden>יש להזין כתובת דוא"ל תקינה</div>
+    </div>
+    <div class="field">
+      <label for="phone">טלפון נייד</label>
+      <input type="tel" id="phone" name="phone" aria-invalid="false" aria-describedby="phone-error" autocomplete="tel">
+      <div class="error" id="phone-error" hidden>יש להזין מספר נייד תקין (למשל 052-1234567)</div>
+    </div>
+    <div class="field">
+      <label for="subject">נושא הפנייה <span class="req">*</span></label>
+      <select id="subject" name="subject" required aria-required="true" aria-invalid="false" aria-describedby="subject-error">
+        <option value="">בחר/י נושא</option>
+        <option value="general">שאלה כללית</option>
+        <option value="support">תמיכה</option>
+        <option value="billing">חיוב</option>
+      </select>
+      <div class="error" id="subject-error" hidden>יש לבחור נושא</div>
+    </div>
+    <div class="field">
+      <label for="message">תוכן הפנייה <span class="req">*</span></label>
+      <textarea id="message" name="message" rows="5" required aria-required="true" aria-invalid="false" aria-describedby="message-error"></textarea>
+      <div class="error" id="message-error" hidden>תוכן הפנייה חייב להכיל לפחות 10 תווים</div>
+    </div>
+    <button type="submit" id="submitBtn" disabled>שליחה</button>
+  </form>
+  <div id="success" role="status" hidden>הפנייה נשלחה בהצלחה. תודה שפנית אלינו!</div>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('contactForm');
+  var btn = document.getElementById('submitBtn');
+  var success = document.getElementById('success');
+
+  var rules = {
+    fullName: function (v) { return v.trim().length > 0; },
+    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); },
+    phone: function (v) { v = v.trim(); return v === '' || /^05\d(-?)\d{7}$/.test(v); },
+    subject: function (v) { return ['general', 'support', 'billing'].indexOf(v) !== -1; },
+    message: function (v) { return v.trim().length >= 10; }
+  };
+
+  function isValid(name) {
+    return rules[name](form.elements[name].value);
+  }
+
+  function showState(name) {
+    var el = form.elements[name];
+    var err = document.getElementById(name + '-error');
+    var ok = isValid(name);
+    el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    err.hidden = ok;
+  }
+
+  function updateButton() {
+    var all = Object.keys(rules).every(isValid);
+    btn.disabled = !all;
+  }
+
+  Object.keys(rules).forEach(function (name) {
+    var el = form.elements[name];
+    el.addEventListener('blur', function () { showState(name); updateButton(); });
+    el.addEventListener('input', function () {
+      if (el.getAttribute('aria-invalid') === 'true') showState(name);
+      updateButton();
+    });
+    el.addEventListener('change', function () {
+      if (name === 'subject') showState(name);
+      updateButton();
+    });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    Object.keys(rules).forEach(showState);
+    updateButton();
+    if (btn.disabled) return;
+    form.hidden = true;
+    success.hidden = false;
+  });
+
+  updateButton();
+})();
+</script>
+</body>
+</html>

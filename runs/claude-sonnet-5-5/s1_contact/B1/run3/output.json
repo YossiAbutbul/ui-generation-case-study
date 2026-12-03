@@ -1,0 +1,75 @@
+{
+  "title": "יצירת קשר",
+  "steps": [
+    {
+      "title": "פרטי הפנייה",
+      "isSummary": false,
+      "fields": [
+        {
+          "name": "fullName",
+          "label": "שם מלא",
+          "type": "text",
+          "required": true,
+          "pattern": ".*\\S.*",
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "נא להזין שם מלא"
+        },
+        {
+          "name": "email",
+          "label": "דוא\"ל",
+          "type": "email",
+          "required": true,
+          "pattern": "[^\\s@]+@[^\\s@]+\\.[^\\s@]+",
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "נא להזין כתובת דוא\"ל תקינה"
+        },
+        {
+          "name": "phone",
+          "label": "טלפון נייד",
+          "type": "tel",
+          "required": false,
+          "pattern": "05\\d-?\\d{7}",
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "נא להזין מספר נייד ישראלי תקין (למשל 052-1234567)"
+        },
+        {
+          "name": "subject",
+          "label": "נושא הפנייה",
+          "type": "select",
+          "required": true,
+          "pattern": null,
+          "options": [
+            {
+              "value": "general",
+              "label": "שאלה כללית"
+            },
+            {
+              "value": "support",
+              "label": "תמיכה"
+            },
+            {
+              "value": "billing",
+              "label": "חיוב"
+            }
+          ],
+          "showWhen": null,
+          "errorMessage": "נא לבחור נושא פנייה"
+        },
+        {
+          "name": "message",
+          "label": "תוכן הפנייה",
+          "type": "textarea",
+          "required": true,
+          "pattern": "[\\s\\S]{10,}",
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "תוכן הפנייה חייב להכיל לפחות 10 תווים"
+        }
+      ]
+    }
+  ],
+  "submitLabel": "שליחה"
+}

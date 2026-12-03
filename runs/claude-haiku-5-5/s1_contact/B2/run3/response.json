@@ -1,0 +1,40 @@
+{
+  "id": "msg_011ChenJvfk66wRC1Cx5NG2g",
+  "container": null,
+  "content": [
+    {
+      "signature": "CAQSvAsKEAgUGAI4AUIIdGhpbmtpbmcSDG4aF7V1cLnR97EAEBoM60mLgWl2PMjKRu4eIjCECdZsBRuyX1TXLqyTzBPvmpyel+vmlxlTYoReEGchTdiW7qH4r1C2RsI1fQCZM3Mq2Qr9sW1BOTh6+vpE1yho4fkTFZOkvJ5BlEzMc31btwfMhAjFxaBeP5hchoUAL39Svrbrgc415wnRPl8AkGBbLZsE968FhH+HZ6z4bw3bwYJ4xeVEMXutGPG/3vmLC1mmH54RcDLFHejAH3cgvxeMDdnOlGnbjgSYOUNAeMncK6epwGVLckZAvPO3mu4OdFqoYSn4uQzJHoWEXMiRfJCBEFwMPDYLZemfEGyCjtWdk9umhO94tSjMQak+Z/84N52doxtV7TjWjBVLO2CCtkD9jDMIR0H6j2M80/p1WVNSWr4KadymZKp4wX/tr5QwRIGr9FO5oWtGaDNs2noBGAvnlXbf1uL85hjS50QDSfM2U4BnAnuzKI9h0Fa9b+Ku21Vq+YMj+2GHrt0uR2VzS9tIBUu7oShb2ke82fh9ZwT81Jb5L0EeZMk3vQsv0JA72AshCDc8duwvvRdOlgdSI67orPl2/068tR4NqHVh0iKiHH1OuEG+yW6cQvzodK+Zy4T1DZZ7qYx5E/U7wDGXVDR0JgTy4ClDDS0Z7Gr+C/iRMVe4TKM5rhXdFnJJyRfUVDgpHwswUDaBKD0dW8issBbqoHTCk/NgV/I0AFr7WZQ/6Nn59DeiwXUTDRn2Va8tyI0UaJBBngMiS+34TFo9PhJpxndaKKnNlwcyBWkJUSc2QJ/GEslsfIFsmu4vZpLtOA+EVRcE3//cUUj97ZvCaVcxU9nF+6yZA1rPU15aC047kqa5whkIUVRZMRyhpALCFUK4FxhHGl7ttAhWT759kqSfAAiCP7WDDWC9BJuQQ+Mwx1NHghmc1SLH+ob6wg8Yr7XISF0NltL9gLywXULn+V8vWWRnI0hFWLR0oD58KAUTSNAAFjoRYNbRsUwVG5u4esLhfXWYbRRhZZW8oQHqky+nHvlmhFmwUUrR6g+IcT/gY2siXevnGURkFI5UbPlcRtqIzEbeCnaGxAN0dQ+BA0LRfb2c+/yrlj4AJqFeyP3RVMeeSAo3b2yAnfp4UFhAYYB9M7mzu59Adbl5vxVCACHBbyMyjBj7cgm2eoGc3DVDOE3oSeq0vdsfP8f4hTev60FkkN4C5oUTxBZ+0tiUjCuS4kW/sRribdJE8SWmyAsR7wQhExr0xMGiK9HBqzBYu+XSEu8ezuD1TuHqMP5wqOkfWqYTDmf03m+X+MwIta5YP0UrMEZPj6N3FumNk8+wLEeDgFn9Y5mNEbsfDY8aU1PM3kk/9PxuvNyDAWF7ngLjJ349hpFTfnzvD7FwhL5NK64r3Ia7n9e7kT+Ksi9HZ4ub5Ii7M0EfxCenGJnZpIt9c48UrCWePU2o7Wg4QST37sZT8j0nCIhG7CtRNFQqBd4hg9L19ZTSmyprJkaZEnweavPR6w/fiiFgqA8bwXkXywFD14l+K5ZwcKv2cR0bQfj+Quyn7/EhCWGeQqgOh+yf86444VS49sc+xT7Dmh+VNhkoEOq7F0SUT8GU92wRGZcHeuBo+mwQAw6e0YDucedX8e/7rz4vWACVQYiJ6habdW6O7SdLkHbc36KrrScMlO/oqv98J0IRVaHkCKoiHbeE0+3BRxA5W8sotKjlyeaKB0NMaFl9l0khQSLtAH9mSf62b/AMD3RuGn13+kuRybQmUOfTj+krpyd6oAyuyOkeI+frXk/BauvoxfQ+i+eB5ilKvEq74yAosx+wpdeM4X5MLQlcx3gsOliw5th+mXX9WGm6g+xBnpQii9SU/lb2y3vXJjceBIOgZk/Qus9CiYy3e5g7VDbVfDMk3fCSD0vf/Ye6T38qDENwfRRV5GH7qBRn5neckH5KHYBD1leRGAE=",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "{\"title\":\"צור קשר\",\"steps\":[{\"title\":\"פרטי פנייה\",\"isSummary\":false,\"fields\":[{\"name\":\"fullName\",\"label\":\"שם מלא\",\"type\":\"text\",\"required\":true,\"pattern\":\".*\\\\S.*\",\"options\":[],\"showWhen\":null,\"errorMessage\":\"יש להזין שם מלא\",\"validator\":null,\"minLength\":null},{\"name\":\"email\",\"label\":\"דוא\\\"ל\",\"type\":\"email\",\"required\":true,\"pattern\":null,\"options\":[],\"showWhen\":null,\"errorMessage\":\"יש להזין כתובת דוא\\\"ל תקינה\",\"validator\":\"email\",\"minLength\":null},{\"name\":\"phone\",\"label\":\"טלפון נייד\",\"type\":\"tel\",\"required\":false,\"pattern\":null,\"options\":[],\"showWhen\":null,\"errorMessage\":\"יש להזין מספר נייד ישראלי תקין, 10 ספרות שמתחילות ב-05 (למשל 052-1234567 או 0521234567)\",\"validator\":\"mobileIL\",\"minLength\":null},{\"name\":\"subject\",\"label\":\"נושא הפנייה\",\"type\":\"select\",\"required\":true,\"pattern\":\"general|support|billing\",\"options\":[{\"value\":\"general\",\"label\":\"שאלה כללית\"},{\"value\":\"support\",\"label\":\"תמיכה\"},{\"value\":\"billing\",\"label\":\"חיוב\"}],\"showWhen\":null,\"errorMessage\":\"יש לבחור נושא פנייה\",\"validator\":null,\"minLength\":null},{\"name\":\"message\",\"label\":\"תוכן הפנייה\",\"type\":\"textarea\",\"required\":true,\"pattern\":null,\"options\":[],\"showWhen\":null,\"errorMessage\":\"יש להזין לפחות 10 תווים\",\"validator\":null,\"minLength\":10}]}],\"submitLabel\":\"שליחה\"}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 3179,
+    "output_tokens": 916,
+    "output_tokens_details": {
+      "thinking_tokens": 327
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

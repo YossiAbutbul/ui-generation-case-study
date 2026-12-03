@@ -1,0 +1,35 @@
+{
+  "id": "msg_011CheoEaLt1iqUDzqtwikoK",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"title\":\"יצירת קשר\",\"steps\":[{\"title\":\"יצירת קשר\",\"isSummary\":false,\"fields\":[{\"name\":\"fullName\",\"label\":\"שם מלא\",\"type\":\"text\",\"required\":true,\"pattern\":\"\\\\s*\\\\S.*\",\"options\":[],\"showWhen\":null,\"errorMessage\":\"יש להזין שם מלא\",\"validator\":null,\"minLength\":null},{\"name\":\"email\",\"label\":\"דוא\\\"ל\",\"type\":\"email\",\"required\":true,\"pattern\":null,\"options\":[],\"showWhen\":null,\"errorMessage\":\"יש להזין כתובת דוא\\\"ל תקינה\",\"validator\":\"email\",\"minLength\":null},{\"name\":\"phone\",\"label\":\"טלפון נייד\",\"type\":\"tel\",\"required\":false,\"pattern\":null,\"options\":[],\"showWhen\":null,\"errorMessage\":\"יש להזין מספר נייד ישראלי תקין\",\"validator\":\"mobileIL\",\"minLength\":null},{\"name\":\"subject\",\"label\":\"נושא הפנייה\",\"type\":\"select\",\"required\":true,\"pattern\":null,\"options\":[{\"value\":\"general\",\"label\":\"שאלה כללית\"},{\"value\":\"support\",\"label\":\"תמיכה\"},{\"value\":\"billing\",\"label\":\"חיוב\"}],\"showWhen\":null,\"errorMessage\":\"יש לבחור נושא\",\"validator\":null,\"minLength\":null},{\"name\":\"message\",\"label\":\"תוכן הפנייה\",\"type\":\"textarea\",\"required\":true,\"pattern\":null,\"options\":[],\"showWhen\":null,\"errorMessage\":\"תוכן הפנייה חייב להכיל לפחות 10 תווים\",\"validator\":null,\"minLength\":10}]}],\"submitLabel\":\"שליחה\"}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 3179,
+    "output_tokens": 558,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

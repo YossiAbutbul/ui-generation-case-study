@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יצירת קשר</title>
+<style>
+  body { font-family: Arial, "Segoe UI", sans-serif; background: #f2f5f9; margin: 0; padding: 24px; color: #1b2a3a; }
+  .card { max-width: 520px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.1); }
+  h1 { margin-top: 0; font-size: 1.5rem; color: #0b4a8f; }
+  .field { margin-bottom: 18px; }
+  label { display: block; margin-bottom: 6px; font-weight: bold; }
+  input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px; font-size: 1rem; border: 1px solid #9aa8b8; border-radius: 6px; font-family: inherit; }
+  textarea { min-height: 110px; resize: vertical; }
+  input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #c62828; background: #fff6f6; }
+  .error { color: #c62828; font-size: .875rem; margin-top: 4px; min-height: 1em; }
+  .error[hidden] { display: none; }
+  button { background: #0b4a8f; color: #fff; border: 0; padding: 12px 28px; font-size: 1rem; border-radius: 6px; cursor: pointer; }
+  button:disabled { background: #a9b4c0; cursor: not-allowed; }
+  #success { margin-top: 18px; padding: 14px; background: #e6f4ea; color: #1e6b34; border-radius: 6px; }
+  #success[hidden] { display: none; }
+  .req { color: #c62828; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>יצירת קשר</h1>
+  <form id="contact-form" novalidate>
+    <div class="field">
+      <label for="fullName">שם מלא <span class="req" aria-hidden="true">*</span></label>
+      <input type="text" id="fullName" name="fullName" required aria-required="true" aria-invalid="false" aria-describedby="fullName-error" autocomplete="name">
+      <div class="error" id="fullName-error" role="alert" hidden></div>
+    </div>
+
+    <div class="field">
+      <label for="email">דוא"ל <span class="req" aria-hidden="true">*</span></label>
+      <input type="email" id="email" name="email" required aria-required="true" aria-invalid="false" aria-describedby="email-error" autocomplete="email">
+      <div class="error" id="email-error" role="alert" hidden></div>
+    </div>
+
+    <div class="field">
+      <label for="phone">טלפון נייד</label>
+      <input type="tel" id="phone" name="phone" aria-invalid="false" aria-describedby="phone-error" autocomplete="tel" placeholder="052-1234567">
+      <div class="error" id="phone-error" role="alert" hidden></div>
+    </div>
+
+    <div class="field">
+      <label for="subject">נושא הפנייה <span class="req" aria-hidden="true">*</span></label>
+      <select id="subject" name="subject" required aria-required="true" aria-invalid="false" aria-describedby="subject-error">
+        <option value="">בחר/י נושא</option>
+        <option value="general">שאלה כללית</option>
+        <option value="support">תמיכה</option>
+        <option value="billing">חיוב</option>
+      </select>
+      <div class="error" id="subject-error" role="alert" hidden></div>
+    </div>
+
+    <div class="field">
+      <label for="message">תוכן הפנייה <span class="req" aria-hidden="true">*</span></label>
+      <textarea id="message" name="message" required aria-required="true" aria-invalid="false" aria-describedby="message-error"></textarea>
+      <div class="error" id="message-error" role="alert" hidden></div>
+    </div>
+
+    <button type="submit" id="submit" disabled>שליחה</button>
+  </form>
+  <div id="success" role="status" hidden>תודה! פנייתך נשלחה בהצלחה.</div>
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById('contact-form');
+  var btn = document.getElementById('submit');
+  var success = document.getElementById('success');
+
+  var rules = {
+    fullName: function (v) {
+      return v.trim() === '' ? 'יש להזין שם מלא' : '';
+    },
+    email: function (v) {
+      v = v.trim();
+      if (v === '') return 'יש להזין כתובת דוא"ל';
+      return /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v) ? '' : 'כתובת הדוא"ל אינה תקינה';
+    },
+    phone: function (v) {
+      v = v.trim();
+      if (v === '') return '';
+      return /^05\d(-?)\d{7}$/.test(v) && /^05\d-?\d{7}$/.test(v) ? '' : 'מספר נייד לא תקין (לדוגמה: 052-1234567)';
+    },
+    subject: function (v) {
+      return ['general', 'support', 'billing'].indexOf(v) === -1 ? 'יש לבחור נושא פנייה' : '';
+    },
+    message: function (v) {
+      return v.trim().length < 10 ? 'התוכן חייב להכיל לפחות 10 תווים' : '';
+    }
+  };
+
+  function validateField(name, show) {
+    var el = form.elements[name];
+    var err = rules[name](el.value);
+    if (show) {
+      var box = document.getElementById(name + '-error');
+      el.setAttribute('aria-invalid', err ? 'true' : 'false');
+      if (err) { box.textContent = err; box.hidden = false; }
+      else { box.textContent = ''; box.hidden = true; }
+    }
+    return !err;
+  }
+
+  function updateButton() {
+    var ok = true;
+    Object.keys(rules).forEach(function (n) {
+      if (!validateField(n, false)) ok = false;
+    });
+    btn.disabled = !ok;
+    return ok;
+  }
+
+  Object.keys(rules).forEach(function (n) {
+    var el = form.elements[n];
+    el.addEventListener('blur', function () { validateField(n, true); updateButton(); });
+    el.addEventListener('input', function () {
+      if (el.getAttribute('aria-invalid') === 'true') validateField(n, true);
+      updateButton();
+    });
+    el.addEventListener('change', function () {
+      validateField(n, true);
+      updateButton();
+    });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true;
+    Object.keys(rules).forEach(function (n) {
+      if (!validateField(n, true)) ok = false;
+    });
+    if (!ok) { updateButton(); return; }
+    success.hidden = false;
+    form.reset();
+    Object.keys(rules).forEach(function (n) {
+      form.elements[n].setAttribute('aria-invalid', 'false');
+      var box = document.getElementById(n + '-error');
+      box.textContent = ''; box.hidden = true;
+    });
+    updateButton();
+  });
+
+  updateButton();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "id": "msg_011Cheo4mmgd8cCVY7x9uxm8",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "{\"title\":\"רכישת פוליסת ביטוח\",\"steps\":[{\"title\":\"פרטים אישיים\",\"isSummary\":false,\"fields\":[{\"name\":\"fullName\",\"label\":\"שם מלא\",\"type\":\"text\",\"required\":true,\"pattern\":null,\"options\":[],\"showWhen\":null,\"errorMessage\":\"נא להזין שם מלא\",\"validator\":null,\"minLength\":1},{\"name\":\"idNumber\",\"label\":\"מספר תעודת זהות\",\"type\":\"text\",\"required\":true,\"pattern\":null,\"options\":[],\"showWhen\":null,\"errorMessage\":\"מספר תעודת זהות אינו תקין\",\"validator\":\"israeliId\",\"minLength\":null},{\"name\":\"birthDate\",\"label\":\"תאריך לידה\",\"type\":\"date\",\"required\":true,\"pattern\":null,\"options\":[],\"showWhen\":null,\"errorMessage\":\"המבוטח חייב להיות בן 18 לפחות\",\"validator\":\"age18\",\"minLength\":null},{\"name\":\"email\",\"label\":\"דוא\\\"ל\",\"type\":\"email\",\"required\":true,\"pattern\":null,\"options\":[],\"showWhen\":null,\"errorMessage\":\"כתובת דוא\\\"ל אינה תקינה\",\"validator\":\"email\",\"minLength\":null}]},{\"title\":\"בחירת פוליסה\",\"isSummary\":false,\"fields\":[{\"name\":\"policyType\",\"label\":\"סוג הפוליסה\",\"type\":\"select\",\"required\":true,\"pattern\":null,\"options\":[{\"value\":\"car\",\"label\":\"רכב\"},{\"value\":\"home\",\"label\":\"דירה\"}],\"showWhen\":null,\"errorMessage\":\"נא לבחור סוג פוליסה\",\"validator\":null,\"minLength\":null},{\"name\":\"licensePlate\",\"label\":\"מספר רישוי\",\"type\":\"text\",\"required\":true,\"pattern\":null,\"options\":[],\"showWhen\":{\"field\":\"policyType\",\"equals\":\"car\"},\"errorMessage\":\"מספר רישוי חייב להכיל 7 או 8 ספרות\",\"validator\":\"licensePlateIL\",\"minLength\":null},{\"name\":\"startDate\",\"label\":\"תאריך תחילת הביטוח\",\"type\":\"date\",\"required\":true,\"pattern\":null,\"options\":[],\"showWhen\":null,\"errorMessage\":\"התאריך לא יכול להיות בעבר\",\"validator\":\"notPastDate\",\"minLength\":null}]},{\"title\":\"סיכום ואישור\",\"isSummary\":true,\"fields\":[{\"name\":\"terms\",\"label\":\"אני מאשר/ת את תנאי הפוליסה\",\"type\":\"checkbox\",\"required\":true,\"pattern\":null,\"options\":[],\"showWhen\":null,\"errorMessage\":\"יש לאשר את תנאי הפוליסה\",\"validator\":null,\"minLength\":null}]}],\"submitLabel\":\"אישור ורכישה\"}",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 3714,
+    "output_tokens": 910,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

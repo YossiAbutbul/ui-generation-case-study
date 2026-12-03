@@ -1,0 +1,40 @@
+{
+  "id": "msg_011ChenX5sEFShujPjW3bwRr",
+  "container": null,
+  "content": [
+    {
+      "signature": "CAQShwsKEAgUGAI4AUIIdGhpbmtpbmcSDM7f8POPoWW1aPGTaxoMvABYZy7t4GfZWMI2IjDjxWXYFRiOelV+lbGDzacCUcyi32tpNYBgf/Z4+bsjozviObSVM+IfU6a3+AXTGjEqpAqkzIF54m0UNIc4sLo35tkHxsnhd88SbGafEd33/BAvn8rXyZZcYjh0j6+GKeYHWhDT+OiDq2oZrJiYgCi8G01BevO1wWlbe0Ab72M/6Ltwl2iAfv4RVvc0tx1CHfRojFusBtrr6lbz4LE9j8WDteB9DiGphYS+xplSztwRMwa7QzB2lVLWT1bFM9WO3FYIVnzXzZ8cKI/INnfCIeodglB2rAzpAMxmKXSZSigc2MXD4VAcVOuGB94EQMqUB6P0D84er8imSXsfS8EQsYHxBS67ynSPuolXQhjAf4XW0GENGJUwz0ZxeTspGgch854LM7kS6BwRw3WVsGaBuVwM7cluiPqmVHkjhAP4EP+ToY7a17YIxQ0YVA+J58tmLJzssE5xrO4/2ulzeoUV/9hONWTUq9XFEYjUsH+j9B4WyhD6uL76W9ylSMUKK/fsLu5+PhDzzFUXT5ZSsa8tLbobLk7p5Q5y220bHhQTOnWzG3O42WfJqt/D1ksj55+ylv+V8KZn/BO+5jr97XlSn8cGuvcZ3t5bggLogapyePnh2ZiF9haxVwgjfobiTk5pLaglcbWpUeZnXqaxofmUNnS+FdsnfGhfMkJAZUU1pZJgCz+7rcryt2IWi43XLXLciTVLHqxuakUKwGe0Rq6B34zF8FzEbtMOC3maF4dDOjBi9Nzm3XzMpowhOEpwIIDalUB1MtY5AOUAg4LNW/qX8ATOWWSTCUMdEcYTIpJ959ByhD7RtAl+0b8AdrRzydFGrtCgTAI6toHi1Spa0S8ysDvCtqgoU4mWFXIinBFZdelVm2krDTDBglP4M3ta6LOsDjnrX3xP4EvuPh+xkC0KDTYCDkVL7CPlg4iPlXeHcqjA7KicJKbaIjSDJaYNArw6iOcyJVehO+vcz2X3yex1oDmvWOhkDkn9m//Ue6ZDHnU4bR5uR9a1aHn7ozU7eRKa0tJ36PU3iVm6fn44mowZHQDmcV385f36VoMBWe8FtzhoKZ/o5Gxllt/0oxm7C13zi6/qLZAgFI+PIN4x241n5AB3gLSH/F0aAbiILt30riFTSxI+yJigOFImZwpec55tuisGbKJpSTYx7XZfMJrig20AogO7U2paxqIl9fvzpcg4DLglXkBUGS9Wl4v5uB2O771bvWWbzyAWTuFmRE4bIfP1cqpCFMJ/aIb45LGfnz3xuwBRDKZ2q5drwacveisMM+guKmYNXodAAq7ttV8XSZdwbKQxm2ck+WVzK4vHpBRtIYz2kRYaKOOqVuf6d7bi6vjwbFKMmyI3Frx4BF57VJIxYD/Y6GgL5ijgEY2Zhiz58zGFoWAKI4SQQg6dyCVotZd51YYwke67B+oesdS61m1/vkkdJeAygdwsU70LjiHHwz5ImzrPcuYnB/7FhS2NgVeydxCZz6ruF2SpCy1MiJder7E06da+SSfRWOfEZnI7aZ1QPirTMGK64mPDUKfew6MvdIYsIq/6Kkv//6WHITiEHiBNucBKmrXXmZQ0jY+zZEydPnD0WODvSofD5c1GkzZ7Nmcnq1huoyj1LhDvNTpN4PzgTyQ3lT/LIRk5K5yc3iIsaxoKVExI05/TqB6Q0yjRYwfwIhNJSZy40U2Xh/mIkHcxYPft3WEGefUcfGzEKP+NVyyEHGbZ4hqhSesdPd3aRMvkH5plNMTaKkXtng1D/rlGDI77/gFV/TLUS8gStvgHAIzwvCSZtz+yVPY1K1Tt253KkbNX39pR+B20ttnayDsFri5TBBgB",
+      "thinking": "",
+      "type": "thinking"
+    },
+    {
+      "citations": null,
+      "text": "```html\n<!DOCTYPE html>\n<html lang=\"he\" dir=\"rtl\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>טופס יצירת קשר</title>\n</head>\n<body>\n  <div id=\"app\"></div>\n\n  <script src=\"ds.js\"></script>\n  <script>\n    const f = DS.form(document.getElementById('app'), { title: 'יצירת קשר' });\n\n    f.field({\n      name: 'fullName',\n      label: 'שם מלא',\n      type: 'text',\n      required: true\n    });\n\n    f.field({\n      name: 'email',\n      label: 'דוא\"ל',\n      type: 'email',\n      required: true,\n      validator: 'email'\n    });\n\n    f.field({\n      name: 'phone',\n      label: 'טלפון נייד',\n      type: 'tel',\n      required: false,\n      validator: 'mobileIL'\n    });\n\n    f.select({\n      name: 'subject',\n      label: 'נושא הפנייה',\n      options: [\n        { value: 'general', label: 'שאלה כללית' },\n        { value: 'support', label: 'תמיכה' },\n        { value: 'billing', label: 'חיוב' }\n      ],\n      required: true\n    });\n\n    f.field({\n      name: 'message',\n      label: 'תוכן הפנייה',\n      type: 'textarea',\n      required: true,\n      minLength: 10\n    });\n\n    f.submit({ label: 'שליחה' });\n  </script>\n</body>\n</html>\n```",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-haiku-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 2465,
+    "output_tokens": 804,
+    "output_tokens_details": {
+      "thinking_tokens": 280
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

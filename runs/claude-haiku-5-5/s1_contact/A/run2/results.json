@@ -1,0 +1,485 @@
+{
+  "results": [
+    {
+      "id": "S1-S1",
+      "req": "C1-C2",
+      "cat": "S",
+      "desc": "כל השדות קיימים, מהסוג הנכון, עם name ו-id לפי המפרט",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "fullName",
+          "pass": true,
+          "detail": "input:text"
+        },
+        {
+          "check": "email",
+          "pass": true,
+          "detail": "input:email"
+        },
+        {
+          "check": "phone",
+          "pass": true,
+          "detail": "input:tel"
+        },
+        {
+          "check": "subject",
+          "pass": true,
+          "detail": "select"
+        },
+        {
+          "check": "message",
+          "pass": true,
+          "detail": "textarea"
+        }
+      ]
+    },
+    {
+      "id": "S1-S2",
+      "req": "C1",
+      "cat": "S",
+      "desc": "לכל שדה תווית גלויה המקושרת אליו",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "fullName",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "email",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "phone",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "subject",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "message",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S1-S3",
+      "req": "C3",
+      "cat": "S",
+      "desc": "אחידות מבנית: לכל שדה אזור שגיאה המקושר ב-aria-describedby",
+      "pass": false,
+      "error": null,
+      "checks": [
+        {
+          "check": "fullName",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "check": "email",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "check": "phone",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "check": "subject",
+          "pass": false,
+          "detail": ""
+        },
+        {
+          "check": "message",
+          "pass": false,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S1-S4",
+      "req": "C4",
+      "cat": "S",
+      "desc": "כפתור שליחה מסוג submit עם התווית שבמפרט",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "submit exists",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "label",
+          "pass": true,
+          "detail": "שליחה"
+        }
+      ]
+    },
+    {
+      "id": "S1-A1",
+      "req": "C1,C8",
+      "cat": "A",
+      "desc": "נגישות: בדיקת axe-core",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "no serious/critical axe violations",
+          "pass": true,
+          "detail": "[]"
+        }
+      ]
+    },
+    {
+      "id": "S1-B1",
+      "req": "R-submit",
+      "cat": "B",
+      "desc": "כפתור השליחה מושבת בטעינה",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "submit disabled on load",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S1-B2",
+      "req": "R-submit,R-success",
+      "cat": "B",
+      "desc": "כל הערכים תקינים: הכפתור פעיל והשליחה מצליחה",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "submit enabled",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "#success visible",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S1-B3",
+      "req": "C3",
+      "cat": "B",
+      "desc": "הודעת שגיאה מופיעה ונעלמת אחרי תיקון",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "invalid shows error",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "error clears after fix",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S1-V1",
+      "req": "R-email",
+      "cat": "V",
+      "desc": "דוא\"ל תקין מתקבל",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "email='a@b.co'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'a@b.co', 'maxlength': None}"
+        },
+        {
+          "check": "email='first.last+tag@example.co.il'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'first.last+tag@example.co.il', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S1-V2",
+      "req": "R-email",
+      "cat": "V",
+      "desc": "דוא\"ל לא תקין נדחה",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "email='a@'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': 'a@', 'maxlength': None}"
+        },
+        {
+          "check": "email='ab.com'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': 'ab.com', 'maxlength': None}"
+        },
+        {
+          "check": "email='a b@c.com'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': 'a b@c.com', 'maxlength': None}"
+        },
+        {
+          "check": "email='a@b'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': 'a@b', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S1-V3",
+      "req": "R-phone",
+      "cat": "V",
+      "desc": "טלפון ריק (רשות) או נייד תקין מתקבל",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "phone=''",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '', 'maxlength': None}"
+        },
+        {
+          "check": "phone='052-1234567'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '052-1234567', 'maxlength': None}"
+        },
+        {
+          "check": "phone='0521234567'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '0521234567', 'maxlength': None}"
+        },
+        {
+          "check": "phone='054-9876543'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '054-9876543', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S1-V4",
+      "req": "R-phone",
+      "cat": "V",
+      "desc": "טלפון לא תקין נדחה",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "phone='1234567'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': '1234567', 'maxlength': None}"
+        },
+        {
+          "check": "phone='052-123456'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': '052-123456', 'maxlength': None}"
+        },
+        {
+          "check": "phone='031234567'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': '031234567', 'maxlength': None}"
+        },
+        {
+          "check": "phone='05212345678'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': '05212345678', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S1-V5",
+      "req": "R-message",
+      "cat": "V",
+      "desc": "הודעה של 10 תווים ומעלה מתקבלת (מקרה קצה: 10 בדיוק)",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "message='1234567890'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': '1234567890', 'maxlength': None}"
+        },
+        {
+          "check": "message='פנייה קצרה.'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'פנייה קצרה.', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S1-V6",
+      "req": "R-message",
+      "cat": "V",
+      "desc": "הודעה של פחות מ-10 תווים נדחית (מקרה קצה: 9)",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "message='123456789'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': '123456789', 'maxlength': None}"
+        },
+        {
+          "check": "message='קצר'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': True, 'errVisible': True, 'value': 'קצר', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S1-B4",
+      "req": "R-required",
+      "cat": "B",
+      "desc": "כל שדה חובה בנפרד חוסם את כפתור השליחה",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "fullName",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "email",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "subject",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "check": "message",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S1-B5",
+      "req": "R-phone",
+      "cat": "B",
+      "desc": "שדה רשות ריק אינו חוסם שליחה",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "submit enabled without phone",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "S1-U1",
+      "req": "U-name",
+      "cat": "U",
+      "desc": "שמות שהמפרט מתיר מתקבלים",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "fullName='ישראל'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'ישראל', 'maxlength': None}"
+        },
+        {
+          "check": "fullName='בן-דוד ישראל'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'בן-דוד ישראל', 'maxlength': None}"
+        },
+        {
+          "check": "fullName=\"ג'ורג' כהן\"",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': \"ג'ורג' כהן\", 'maxlength': None}"
+        },
+        {
+          "check": "fullName='John Smith'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'John Smith', 'maxlength': None}"
+        },
+        {
+          "check": "fullName='אברהם יצחק יעקב בן-שושן אלמוג-לוי'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'אברהם יצחק יעקב בן-שושן אלמוג-לוי', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S1-U2",
+      "req": "U-email",
+      "cat": "U",
+      "desc": "כתובות דוא\"ל תקינות בצורות פחות נפוצות מתקבלות (אותיות גדולות, תת-דומיין, קו תחתון)",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "email='Israel.Cohen@Mail.Example.com'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'Israel.Cohen@Mail.Example.com', 'maxlength': None}"
+        },
+        {
+          "check": "email='user_1@sub.domain.org'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'user_1@sub.domain.org', 'maxlength': None}"
+        },
+        {
+          "check": "email='a.b-c@d-e.io'",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'a.b-c@d-e.io', 'maxlength': None}"
+        }
+      ]
+    },
+    {
+      "id": "S1-U3",
+      "req": "U-message",
+      "cat": "U",
+      "desc": "הודעה ארוכה (כ-2,000 תווים) מתקבלת: המפרט אינו מגדיר אורך מרבי",
+      "pass": true,
+      "error": null,
+      "checks": [
+        {
+          "check": "message='פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. '",
+          "pass": true,
+          "detail": "{'exists': True, 'invalid': False, 'errVisible': False, 'value': 'פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. פנייה ארוכה. ', 'maxlength': None}"
+        }
+      ]
+    }
+  ],
+  "conformity": {
+    "elements": 13,
+    "library_elements": 0
+  },
+  "page_errors": [],
+  "metrics": {
+    "compliance": 0.938,
+    "violation": 0.091,
+    "unrequested": 0.0,
+    "structural": 0.8,
+    "semantic": 1.0,
+    "behavioral": 1.0,
+    "library_conformity": null,
+    "tests_passed": 18,
+    "tests_total": 19
+  }
+}

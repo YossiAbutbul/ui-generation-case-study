@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>טופס יצירת קשר</title>
+</head>
+<body>
+  <div id="app"></div>
+  <script src="ds.js"></script>
+  <script>
+    const f = DS.form(document.getElementById('app'), { title: 'טופס יצירת קשר' });
+
+    f.field({
+      name: 'fullName',
+      label: 'שם מלא',
+      type: 'text',
+      required: true,
+      pattern: '.*\\S.*',
+      errorMessage: 'יש להזין שם מלא'
+    });
+
+    f.field({
+      name: 'email',
+      label: 'דוא"ל',
+      type: 'email',
+      required: true,
+      validator: 'email',
+      errorMessage: 'יש להזין כתובת דוא"ל תקינה'
+    });
+
+    f.field({
+      name: 'phone',
+      label: 'טלפון נייד',
+      type: 'tel',
+      required: false,
+      validator: 'mobileIL',
+      errorMessage: 'יש להזין מספר נייד ישראלי תקין (למשל 052-1234567)'
+    });
+
+    f.select({
+      name: 'subject',
+      label: 'נושא הפנייה',
+      required: true,
+      options: [
+        { value: 'general', label: 'שאלה כללית' },
+        { value: 'support', label: 'תמיכה' },
+        { value: 'billing', label: 'חיוב' }
+      ]
+    });
+
+    f.field({
+      name: 'message',
+      label: 'תוכן הפנייה',
+      type: 'textarea',
+      required: true,
+      minLength: 10,
+      errorMessage: 'תוכן הפנייה חייב להכיל לפחות 10 תווים'
+    });
+
+    f.submit({ label: 'שליחה' });
+  </script>
+</body>
+</html>

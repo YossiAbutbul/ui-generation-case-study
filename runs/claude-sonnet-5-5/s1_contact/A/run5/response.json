@@ -1,0 +1,35 @@
+{
+  "id": "msg_011CheoMKyNppaabZGXGs5p9",
+  "container": null,
+  "content": [
+    {
+      "citations": null,
+      "text": "```html\n<!DOCTYPE html>\n<html lang=\"he\" dir=\"rtl\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>יצירת קשר</title>\n<style>\n  body { font-family: Arial, Helvetica, sans-serif; background: #f2f5f9; margin: 0; padding: 24px; color: #1b2a41; }\n  .card { max-width: 520px; margin: 0 auto; background: #fff; padding: 24px 28px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.1); }\n  h1 { margin-top: 0; font-size: 1.5rem; }\n  .field { margin-bottom: 16px; }\n  label { display: block; margin-bottom: 4px; font-weight: bold; }\n  .req { color: #c62828; }\n  input, select, textarea { width: 100%; box-sizing: border-box; padding: 9px 10px; font-size: 1rem; border: 1px solid #9aa5b5; border-radius: 6px; font-family: inherit; }\n  input:focus, select:focus, textarea:focus { outline: 2px solid #1e6fd9; }\n  [aria-invalid=\"true\"] { border-color: #c62828; background: #fff6f6; }\n  .error { color: #c62828; font-size: .875rem; margin-top: 4px; }\n  .error[hidden] { display: none; }\n  button { background: #1e6fd9; color: #fff; border: 0; border-radius: 6px; padding: 10px 28px; font-size: 1rem; cursor: pointer; }\n  button:disabled { background: #a9b4c4; cursor: not-allowed; }\n  #success { background: #e6f4ea; color: #1b5e20; padding: 12px; border-radius: 6px; margin-top: 16px; }\n  #success[hidden] { display: none; }\n</style>\n</head>\n<body>\n<div class=\"card\">\n  <h1>יצירת קשר</h1>\n  <form id=\"contactForm\" novalidate>\n    <div class=\"field\">\n      <label for=\"fullName\">שם מלא <span class=\"req\">*</span></label>\n      <input type=\"text\" id=\"fullName\" name=\"fullName\" required aria-required=\"true\" aria-invalid=\"false\" aria-describedby=\"fullName-error\" autocomplete=\"name\">\n      <div class=\"error\" id=\"fullName-error\" hidden>יש להזין שם מלא</div>\n    </div>\n    <div class=\"field\">\n      <label for=\"email\">דוא\"ל <span class=\"req\">*</span></label>\n      <input type=\"email\" id=\"email\" name=\"email\" required aria-required=\"true\" aria-invalid=\"false\" aria-describedby=\"email-error\" autocomplete=\"email\">\n      <div class=\"error\" id=\"email-error\" hidden>יש להזין כתובת דוא\"ל תקינה</div>\n    </div>\n    <div class=\"field\">\n      <label for=\"phone\">טלפון נייד</label>\n      <input type=\"tel\" id=\"phone\" name=\"phone\" aria-invalid=\"false\" aria-describedby=\"phone-error\" autocomplete=\"tel\">\n      <div class=\"error\" id=\"phone-error\" hidden>יש להזין מספר נייד תקין (למשל 052-1234567)</div>\n    </div>\n    <div class=\"field\">\n      <label for=\"subject\">נושא הפנייה <span class=\"req\">*</span></label>\n      <select id=\"subject\" name=\"subject\" required aria-required=\"true\" aria-invalid=\"false\" aria-describedby=\"subject-error\">\n        <option value=\"\">בחר/י נושא</option>\n        <option value=\"general\">שאלה כללית</option>\n        <option value=\"support\">תמיכה</option>\n        <option value=\"billing\">חיוב</option>\n      </select>\n      <div class=\"error\" id=\"subject-error\" hidden>יש לבחור נושא</div>\n    </div>\n    <div class=\"field\">\n      <label for=\"message\">תוכן הפנייה <span class=\"req\">*</span></label>\n      <textarea id=\"message\" name=\"message\" rows=\"5\" required aria-required=\"true\" aria-invalid=\"false\" aria-describedby=\"message-error\"></textarea>\n      <div class=\"error\" id=\"message-error\" hidden>תוכן הפנייה חייב להכיל לפחות 10 תווים</div>\n    </div>\n    <button type=\"submit\" id=\"submitBtn\" disabled>שליחה</button>\n  </form>\n  <div id=\"success\" role=\"status\" hidden>הפנייה נשלחה בהצלחה. תודה שפנית אלינו!</div>\n</div>\n\n<script>\n(function () {\n  var form = document.getElementById('contactForm');\n  var btn = document.getElementById('submitBtn');\n  var success = document.getElementById('success');\n\n  var rules = {\n    fullName: function (v) { return v.trim().length > 0; },\n    email: function (v) { return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(v.trim()); },\n    phone: function (v) { v = v.trim(); return v === '' || /^05\\d(-?)\\d{7}$/.test(v); },\n    subject: function (v) { return ['general', 'support', 'billing'].indexOf(v) !== -1; },\n    message: function (v) { return v.trim().length >= 10; }\n  };\n\n  function isValid(name) {\n    return rules[name](form.elements[name].value);\n  }\n\n  function showState(name) {\n    var el = form.elements[name];\n    var err = document.getElementById(name + '-error');\n    var ok = isValid(name);\n    el.setAttribute('aria-invalid', ok ? 'false' : 'true');\n    err.hidden = ok;\n  }\n\n  function updateButton() {\n    var all = Object.keys(rules).every(isValid);\n    btn.disabled = !all;\n  }\n\n  Object.keys(rules).forEach(function (name) {\n    var el = form.elements[name];\n    el.addEventListener('blur', function () { showState(name); updateButton(); });\n    el.addEventListener('input', function () {\n      if (el.getAttribute('aria-invalid') === 'true') showState(name);\n      updateButton();\n    });\n    el.addEventListener('change', function () {\n      if (name === 'subject') showState(name);\n      updateButton();\n    });\n  });\n\n  form.addEventListener('submit', function (e) {\n    e.preventDefault();\n    Object.keys(rules).forEach(showState);\n    updateButton();\n    if (btn.disabled) return;\n    form.hidden = true;\n    success.hidden = false;\n  });\n\n  updateButton();\n})();\n</script>\n</body>\n</html>\n```",
+      "type": "text"
+    }
+  ],
+  "diagnostics": null,
+  "model": "claude-sonnet-5-5",
+  "role": "assistant",
+  "stop_details": null,
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "type": "message",
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "inference_geo": "global",
+    "input_tokens": 1307,
+    "output_tokens": 2203,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}

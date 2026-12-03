@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>טופס יצירת קשר</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f5f9;
+      margin: 0;
+      padding: 24px;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 10px;
+      padding: 28px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 20px;
+    }
+    .field {
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+    .required::after {
+      content: " *";
+      color: #c0392b;
+    }
+    input, select, textarea {
+      font-size: 15px;
+      padding: 9px 10px;
+      border: 1px solid #b6bfcc;
+      border-radius: 6px;
+      font-family: inherit;
+      direction: rtl;
+      background: #fff;
+    }
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #3b82f6;
+      outline-offset: 1px;
+    }
+    input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+      border-color: #c0392b;
+      background: #fdf2f2;
+    }
+    .error {
+      color: #c0392b;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+    .error[hidden] {
+      display: none;
+    }
+    .hint {
+      color: #6b7280;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #fff;
+      background: #1d4ed8;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    button[type="submit"]:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+    #success {
+      margin-top: 18px;
+      padding: 14px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+    #success[hidden] {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>יצירת קשר</h1>
+
+    <form id="contact-form" novalidate>
+      <div class="field">
+        <label for="fullName" class="required">שם מלא</label>
+        <input type="text" id="fullName" name="fullName">
+        <span class="error" id="fullName-error" hidden></span>
+      </div>
+
+      <div class="field">
+        <label for="email" class="required">דוא"ל</label>
+        <input type="email" id="email" name="email" dir="ltr">
+        <span class="error" id="email-error" hidden></span>
+      </div>
+
+      <div class="field">
+        <label for="phone">טלפון נייד</label>
+        <input type="tel" id="phone" name="phone" dir="ltr" placeholder="052-1234567">
+        <span class="hint">אופציונלי. לדוגמה: 052-1234567 או 0521234567</span>
+        <span class="error" id="phone-error" hidden></span>
+      </div>
+
+      <div class="field">
+        <label for="subject" class="required">נושא הפנייה</label>
+        <select id="subject" name="subject">
+          <option value="">בחר/י נושא</option>
+          <option value="general">שאלה כללית</option>
+          <option value="support">תמיכה</option>
+          <option value="billing">חיוב</option>
+        </select>
+        <span class="error" id="subject-error" hidden></span>
+      </div>
+
+      <div class="field">
+        <label for="message" class="required">תוכן הפנייה</label>
+        <textarea id="message" name="message"></textarea>
+        <span class="hint">לפחות 10 תווים</span>
+        <span class="error" id="message-error" hidden></span>
+      </div>
+
+      <button type="submit" id="submit-btn" disabled>שליחה</button>
+    </form>
+
+    <div id="success" hidden>הפנייה נשלחה בהצלחה. נחזור אליך בהקדם.</div>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('contact-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const successEl = document.getElementById('success');
+
+      const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const PHONE_RE = /^05\d-?\d{7}$/;
+      const SUBJECT_VALUES = ['general', 'support', 'billing'];
+      const REQUIRED = ['fullName', 'email', 'subject', 'message'];
+
+      const inputs = {
+        fullName: document.getElementById('fullName'),
+        email: document.getElementById('email'),
+        phone: document.getElementById('phone'),
+        subject: document.getElementById('subject'),
+        message: document.getElementById('message')
+      };
+
+      // מחזיר הודעת שגיאה, או מחרוזת ריקה אם הערך תקין
+      function validate(name) {
+        const el = inputs[name];
+        const value = el.value;
+        const trimmed = value.trim();
+
+        switch (name) {
+          case 'fullName':
+            return trimmed === '' ? 'שדה חובה' : '';
+          case 'email':
+            if (trimmed === '') return 'שדה חובה';
+            return EMAIL_RE.test(trimmed) ? '' : 'יש להזין כתובת דוא"ל תקינה';
+          case 'phone':
+            if (trimmed === '') return '';
+            return PHONE_RE.test(trimmed) ? '' : 'יש להזין מספר נייד ישראלי תקין (10 ספרות, מתחיל ב-05)';
+          case 'subject':
+            if (value === '') return 'שדה חובה';
+            return SUBJECT_VALUES.includes(value) ? '' : 'יש לבחור נושא תקין';
+          case 'message':
+            if (trimmed === '') return 'שדה חובה';
+            return trimmed.length >= 10 ? '' : 'יש להזין לפחות 10 תווים';
+          default:
+            return '';
+        }
+      }
+
+      function setFieldState(name, showError) {
+        const el = inputs[name];
+        const errorEl = document.getElementById(name + '-error');
+        const message = validate(name);
+        const invalid = message !== '';
+
+        if (showError) {
+          el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+          errorEl.textContent = message;
+          errorEl.hidden = !invalid;
+        }
+        return invalid;
+      }
+
+      function updateSubmitState() {
+        const allValid = Object.keys(inputs).every(name => validate(name) === '');
+        submitBtn.disabled = !allValid;
+      }
+
+      Object.keys(inputs).forEach(name => {
+        const el = inputs[name];
+        const errorEl = document.getElementById(name + '-error');
+
+        el.setAttribute('aria-describedby', name + '-error');
+        el.setAttribute('aria-invalid', 'false');
+
+        el.addEventListener('blur', () => {
+          setFieldState(name, true);
+          updateSubmitState();
+        });
+
+        const liveEvent = el.tagName === 'SELECT' ? 'change' : 'input';
+        el.addEventListener(liveEvent, () => {
+          // אם השדה כבר סומן כלא תקין, מעדכנים את המצב בזמן אמת כדי שהשגיאה תתעדכן
+          if (el.getAttribute('aria-invalid') === 'true') {
+            setFieldState(name, true);
+          }
+          updateSubmitState();
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // הצגת שגיאות לכל השדות לפני שליחה, למקרה שהמשתמש לא עבר על השדה
+        let firstInvalid = null;
+        Object.keys(inputs).forEach(name => {
+          const invalid = setFieldState(name, true);
+          if (invalid && !firstInvalid) firstInvalid = inputs[name];
+        });
+        updateSubmitState();
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        successEl.hidden = false;
+        successEl.id = 'success';
+        successEl.focus && successEl.setAttribute('tabindex', '-1');
+        successEl.focus && successEl.focus();
+      });
+
+      updateSubmitState();
+    })();
+  </script>
+</body>
+</html>

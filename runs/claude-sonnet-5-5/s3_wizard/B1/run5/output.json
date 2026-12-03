@@ -1,0 +1,116 @@
+{
+  "title": "אשף רכישת פוליסה",
+  "steps": [
+    {
+      "title": "פרטים אישיים",
+      "isSummary": false,
+      "fields": [
+        {
+          "name": "fullName",
+          "label": "שם מלא",
+          "type": "text",
+          "required": true,
+          "pattern": ".*\\S.*",
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "יש להזין שם מלא"
+        },
+        {
+          "name": "idNumber",
+          "label": "מספר תעודת זהות",
+          "type": "text",
+          "required": true,
+          "pattern": "\\d{9}",
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "יש להזין מספר תעודת זהות תקין בן 9 ספרות"
+        },
+        {
+          "name": "birthDate",
+          "label": "תאריך לידה",
+          "type": "date",
+          "required": true,
+          "pattern": "(19\\d\\d|200[0-7])-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])",
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "המבוטח חייב להיות בן 18 לפחות"
+        },
+        {
+          "name": "email",
+          "label": "דוא\"ל",
+          "type": "email",
+          "required": true,
+          "pattern": "[^\\s@]+@[^\\s@]+\\.[^\\s@]+",
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "יש להזין כתובת דוא\"ל תקינה"
+        }
+      ]
+    },
+    {
+      "title": "בחירת פוליסה",
+      "isSummary": false,
+      "fields": [
+        {
+          "name": "policyType",
+          "label": "סוג הפוליסה",
+          "type": "select",
+          "required": true,
+          "pattern": "car|home",
+          "options": [
+            {
+              "value": "car",
+              "label": "רכב"
+            },
+            {
+              "value": "home",
+              "label": "דירה"
+            }
+          ],
+          "showWhen": null,
+          "errorMessage": "יש לבחור סוג פוליסה"
+        },
+        {
+          "name": "licensePlate",
+          "label": "מספר רישוי",
+          "type": "text",
+          "required": true,
+          "pattern": "\\d{7,8}",
+          "options": [],
+          "showWhen": {
+            "field": "policyType",
+            "equals": "car"
+          },
+          "errorMessage": "מספר רישוי חייב להכיל 7 או 8 ספרות"
+        },
+        {
+          "name": "startDate",
+          "label": "תאריך תחילת הביטוח",
+          "type": "date",
+          "required": true,
+          "pattern": "(202[5-9]|20[3-9]\\d)-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])",
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "תאריך תחילת הביטוח לא יכול להיות לפני היום"
+        }
+      ]
+    },
+    {
+      "title": "סיכום ואישור",
+      "isSummary": true,
+      "fields": [
+        {
+          "name": "terms",
+          "label": "אני מאשר/ת את תנאי הפוליסה",
+          "type": "checkbox",
+          "required": true,
+          "pattern": null,
+          "options": [],
+          "showWhen": null,
+          "errorMessage": "יש לאשר את תנאי הפוליסה"
+        }
+      ]
+    }
+  ],
+  "submitLabel": "אישור ורכישה"
+}

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>טופס קליטת לקוח</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f5f9;
+      color: #1f2933;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 28px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin: 0 0 20px;
+      color: #123c69;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1px solid #b8c2cc;
+      border-radius: 6px;
+      background: #fff;
+      direction: rtl;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid #3b82f6;
+      outline-offset: 1px;
+    }
+
+    input[aria-invalid="true"],
+    select[aria-invalid="true"] {
+      border-color: #c0392b;
+      background: #fff5f5;
+    }
+
+    .checkbox-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checkbox-field label {
+      display: inline;
+      margin: 0;
+      font-weight: normal;
+    }
+
+    .checkbox-field input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+    }
+
+    .checkbox-field input[aria-invalid="true"] {
+      outline: 2px solid #c0392b;
+    }
+
+    .error {
+      color: #c0392b;
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #fff;
+      background: #123c69;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    button[type="submit"]:disabled {
+      background: #a0aab5;
+      cursor: not-allowed;
+    }
+
+    button[type="submit"]:not(:disabled):hover {
+      background: #0d2d52;
+    }
+
+    #success {
+      text-align: center;
+      padding: 30px 10px;
+    }
+
+    #success h2 {
+      color: #1e7b34;
+      margin: 0 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>טופס קליטת לקוח</h1>
+
+    <form id="customer-form" novalidate>
+      <div class="field">
+        <label for="fullName">שם מלא</label>
+        <input type="text" id="fullName" name="fullName" required aria-required="true"
+               aria-invalid="false" aria-describedby="fullName-error">
+        <div class="error" id="fullName-error" hidden></div>
+      </div>
+
+      <div class="field">
+        <label for="idNumber">מספר תעודת זהות</label>
+        <input type="text" id="idNumber" name="idNumber" inputmode="numeric" maxlength="9" required aria-required="true"
+               aria-invalid="false" aria-describedby="idNumber-error">
+        <div class="error" id="idNumber-error" hidden></div>
+      </div>
+
+      <div class="field">
+        <label for="mobile">טלפון נייד</label>
+        <input type="tel" id="mobile" name="mobile" placeholder="052-1234567" required aria-required="true"
+               aria-invalid="false" aria-describedby="mobile-error">
+        <div class="error" id="mobile-error" hidden></div>
+      </div>
+
+      <div class="field">
+        <label for="email">דוא"ל</label>
+        <input type="email" id="email" name="email" required aria-required="true"
+               aria-invalid="false" aria-describedby="email-error">
+        <div class="error" id="email-error" hidden></div>
+      </div>
+
+      <div class="field">
+        <label for="birthDate">תאריך לידה</label>
+        <input type="date" id="birthDate" name="birthDate" required aria-required="true"
+               aria-invalid="false" aria-describedby="birthDate-error">
+        <div class="error" id="birthDate-error" hidden></div>
+      </div>
+
+      <div class="field">
+        <label for="customerType">סוג לקוח</label>
+        <select id="customerType" name="customerType" required aria-required="true"
+                aria-invalid="false" aria-describedby="customerType-error">
+          <option value="">בחר/י סוג לקוח</option>
+          <option value="private">פרטי</option>
+          <option value="business">עסקי</option>
+        </select>
+        <div class="error" id="customerType-error" hidden></div>
+      </div>
+
+      <div class="field" id="companyId-field" hidden>
+        <label for="companyId">מספר ח.פ.</label>
+        <input type="text" id="companyId" name="companyId" inputmode="numeric" maxlength="9" disabled
+               aria-invalid="false" aria-describedby="companyId-error">
+        <div class="error" id="companyId-error" hidden></div>
+      </div>
+
+      <div class="field checkbox-field">
+        <input type="checkbox" id="terms" name="terms" required aria-required="true"
+               aria-invalid="false" aria-describedby="terms-error">
+        <label for="terms">אני מאשר/ת את תנאי השימוש</label>
+      </div>
+      <div class="error" id="terms-error" hidden></div>
+
+      <button type="submit" id="submit-btn" disabled>שליחה</button>
+    </form>
+
+    <div id="success" hidden tabindex="-1" role="status">
+      <h2>הטופס נשלח בהצלחה</h2>
+      <p>תודה שבחרת בנו.</p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const REQ = 'שדה חובה';
+      const FIELDS = ['fullName', 'idNumber', 'mobile', 'email', 'birthDate', 'customerType', 'companyId', 'terms'];
+
+      const form = document.getElementById('customer-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const success = document.getElementById('success');
+      const companyWrapper = document.getElementById('companyId-field');
+      const companyInput = document.getElementById('companyId');
+      const customerType = document.getElementById('customerType');
+      const touched = {};
+
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      function isValidIsraeliId(id) {
+        if (!/^\d{9}$/.test(id)) return false;
+        let sum = 0;
+        for (let i = 0; i < 9; i++) {
+          let d = Number(id[i]) * ((i % 2) + 1);
+          if (d > 9) d -= 9;
+          sum += d;
+        }
+        return sum % 10 === 0;
+      }
+
+      function isAdult(dateStr) {
+        const parts = dateStr.split('-').map(Number);
+        if (parts.length !== 3) return false;
+        const y = parts[0], m = parts[1], d = parts[2];
+        const birth = new Date(y, m - 1, d);
+        if (birth.getFullYear() !== y || birth.getMonth() !== m - 1 || birth.getDate() !== d) return false;
+        const today = new Date();
+        const cutoff = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+        return birth <= cutoff;
+      }
+
+      const validators = {
+        fullName: v => (!v ? REQ : ''),
+        idNumber: v => {
+          if (!v) return REQ;
+          if (!/^\d{9}$/.test(v)) return 'מספר תעודת זהות חייב להכיל 9 ספרות בדיוק';
+          if (!isValidIsraeliId(v)) return 'מספר תעודת זהות אינו תקין';
+          return '';
+        },
+        mobile: v => {
+          if (!v) return REQ;
+          if (!/^05\d-?\d{7}$/.test(v)) return 'מספר נייד חייב להכיל 10 ספרות ולהתחיל ב-05, לדוגמה 052-1234567';
+          return '';
+        },
+        email: v => {
+          if (!v) return REQ;
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'כתובת דוא"ל אינה תקינה';
+          return '';
+        },
+        birthDate: v => {
+          if (!v) return REQ;
+          if (!isAdult(v)) return 'יש להיות בן/בת 18 לפחות בעת מילוי הטופס';
+          return '';
+        },
+        customerType: v => {
+          if (!v) return REQ;
+          if (!['private', 'business'].includes(v)) return 'ערך לא תקין';
+          return '';
+        },
+        companyId: v => {
+          if (!v) return REQ;
+          if (!/^\d{9}$/.test(v)) return 'מספר ח.פ. חייב להכיל 9 ספרות בדיוק';
+          return '';
+        },
+        terms: v => (v ? '' : 'יש לאשר את תנאי השימוש')
+      };
+
+      function isVisible(name) {
+        if (name === 'companyId') return customerType.value === 'business';
+        return true;
+      }
+
+      function validate(name) {
+        if (!isVisible(name)) return '';
+        const el = $(name);
+        const raw = el.type === 'checkbox' ? el.checked : el.value.trim();
+        return validators[name](raw);
+      }
+
+      function render(name) {
+        const el = $(name);
+        const errEl = $(name + '-error');
+        if (!isVisible(name)) {
+          el.setAttribute('aria-invalid', 'false');
+          errEl.textContent = '';
+          errEl.hidden = true;
+          return;
+        }
+        const msg = touched[name] ? validate(name) : '';
+        el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        errEl.textContent = msg;
+        errEl.hidden = !msg;
+      }
+
+      function updateButton() {
+        submitBtn.disabled = !FIELDS.every(name => validate(name) === '');
+      }
+
+      function refresh() {
+        FIELDS.forEach(render);
+        updateButton();
+      }
+
+      function toggleCompany() {
+        const show = customerType.value === 'business';
+        companyWrapper.hidden = !show;
+        companyInput.disabled = !show;
+        if (!show) {
+          touched.companyId = false;
+        }
+        refresh();
+      }
+
+      FIELDS.forEach(name => {
+        const el = $(name);
+        el.addEventListener('blur', () => {
+          touched[name] = true;
+          refresh();
+        });
+        el.addEventListener('input', () => {
+          if (touched[name]) render(name);
+          updateButton();
+        });
+        el.addEventListener('change', () => {
+          if (touched[name]) render(name);
+          updateButton();
+          if (name === 'customerType') toggleCompany();
+        });
+      });
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        FIELDS.forEach(name => { touched[name] = true; });
+        refresh();
+        if (submitBtn.disabled) return;
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+      });
+
+      toggleCompany();
+    })();
+  </script>
+</body>
+</html>

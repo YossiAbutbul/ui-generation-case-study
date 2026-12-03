@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>רכישת פוליסה</title>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="ds.js"></script>
+  <script>
+    const w = DS.wizard(document.getElementById('app'), { title: 'רכישת פוליסה' });
+
+    // שלב 1 – פרטים אישיים
+    const s1 = w.step('פרטים אישיים');
+    s1.field({
+      name: 'fullName',
+      label: 'שם מלא',
+      type: 'text',
+      required: true
+    });
+    s1.field({
+      name: 'idNumber',
+      label: 'מספר תעודת זהות',
+      type: 'text',
+      required: true,
+      validator: 'israeliId'
+    });
+    s1.field({
+      name: 'birthDate',
+      label: 'תאריך לידה',
+      type: 'date',
+      required: true,
+      validator: 'age18'
+    });
+    s1.field({
+      name: 'email',
+      label: 'דוא"ל',
+      type: 'email',
+      required: true,
+      validator: 'email'
+    });
+
+    // שלב 2 – בחירת פוליסה
+    const s2 = w.step('בחירת פוליסה');
+    s2.select({
+      name: 'policyType',
+      label: 'סוג הפוליסה',
+      options: [
+        { value: 'car', label: 'רכב' },
+        { value: 'home', label: 'דירה' }
+      ],
+      required: true
+    });
+    s2.field({
+      name: 'licensePlate',
+      label: 'מספר רישוי',
+      type: 'text',
+      required: true,
+      validator: 'licensePlateIL',
+      showWhen: { field: 'policyType', equals: 'car' }
+    });
+    s2.field({
+      name: 'startDate',
+      label: 'תאריך תחילת הביטוח',
+      type: 'date',
+      required: true,
+      validator: 'notPastDate'
+    });
+
+    // שלב 3 – סיכום ואישור
+    const s3 = w.summaryStep('סיכום ואישור');
+    s3.checkbox({
+      name: 'terms',
+      label: 'אני מאשר/ת את תנאי הפוליסה',
+      required: true
+    });
+    s3.submit({ label: 'אישור ורכישה' });
+  </script>
+</body>
+</html>

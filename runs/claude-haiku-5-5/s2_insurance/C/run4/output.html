@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>טופס קליטת לקוח</title>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script src="ds.js"></script>
+  <script>
+    const f = DS.form(document.getElementById('app'), { title: 'טופס קליטת לקוח' });
+
+    f.field({
+      name: 'fullName',
+      label: 'שם מלא',
+      type: 'text',
+      required: true,
+      pattern: '\\s*\\S[\\s\\S]*'
+    });
+
+    f.field({
+      name: 'idNumber',
+      label: 'מספר תעודת זהות',
+      type: 'text',
+      required: true,
+      validator: 'israeliId'
+    });
+
+    f.field({
+      name: 'mobile',
+      label: 'טלפון נייד',
+      type: 'tel',
+      required: true,
+      validator: 'mobileIL'
+    });
+
+    f.field({
+      name: 'email',
+      label: 'דוא"ל',
+      type: 'email',
+      required: true,
+      validator: 'email'
+    });
+
+    f.field({
+      name: 'birthDate',
+      label: 'תאריך לידה',
+      type: 'date',
+      required: true,
+      validator: 'age18'
+    });
+
+    f.select({
+      name: 'customerType',
+      label: 'סוג לקוח',
+      required: true,
+      options: [
+        { value: 'private', label: 'פרטי' },
+        { value: 'business', label: 'עסקי' }
+      ]
+    });
+
+    f.field({
+      name: 'companyId',
+      label: 'מספר ח.פ.',
+      type: 'text',
+      required: true,
+      validator: 'companyId',
+      showWhen: { field: 'customerType', equals: 'business' }
+    });
+
+    f.checkbox({
+      name: 'terms',
+      label: 'אני מאשר/ת את תנאי השימוש',
+      required: true
+    });
+
+    f.submit({ label: 'שליחה' });
+  </script>
+</body>
+</html>

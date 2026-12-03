@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>טופס קליטת לקוח</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f2f5f9; margin: 0; padding: 24px; color: #1b2a3a; }
+  form { max-width: 480px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+  h1 { font-size: 1.4rem; margin-top: 0; }
+  .field { margin-bottom: 16px; }
+  label { display: block; margin-bottom: 4px; font-weight: bold; }
+  .checkbox-row label { display: inline; font-weight: normal; }
+  input[type=text], input[type=tel], input[type=email], input[type=date], select {
+    width: 100%; box-sizing: border-box; padding: 9px; border: 1px solid #9aa7b5; border-radius: 6px; font-size: 1rem;
+  }
+  input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #c62828; background: #fff6f6; }
+  .error { color: #c62828; font-size: .85rem; margin-top: 4px; min-height: 0; }
+  .error[hidden] { display: none; }
+  button { width: 100%; padding: 12px; font-size: 1.05rem; border: 0; border-radius: 6px; background: #0b5ed7; color: #fff; cursor: pointer; }
+  button:disabled { background: #a9b4c2; cursor: not-allowed; }
+  #success { max-width: 480px; margin: 16px auto; padding: 16px; background: #e6f4ea; border: 1px solid #2e7d32; color: #1b5e20; border-radius: 8px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<form id="customerForm" novalidate>
+  <h1>טופס קליטת לקוח</h1>
+
+  <div class="field">
+    <label for="fullName">שם מלא</label>
+    <input type="text" id="fullName" name="fullName" aria-describedby="fullName-error" aria-invalid="false" autocomplete="name">
+    <div class="error" id="fullName-error" hidden></div>
+  </div>
+
+  <div class="field">
+    <label for="idNumber">מספר תעודת זהות</label>
+    <input type="text" id="idNumber" name="idNumber" inputmode="numeric" aria-describedby="idNumber-error" aria-invalid="false">
+    <div class="error" id="idNumber-error" hidden></div>
+  </div>
+
+  <div class="field">
+    <label for="mobile">טלפון נייד</label>
+    <input type="tel" id="mobile" name="mobile" aria-describedby="mobile-error" aria-invalid="false" autocomplete="tel">
+    <div class="error" id="mobile-error" hidden></div>
+  </div>
+
+  <div class="field">
+    <label for="email">דוא"ל</label>
+    <input type="email" id="email" name="email" aria-describedby="email-error" aria-invalid="false" autocomplete="email">
+    <div class="error" id="email-error" hidden></div>
+  </div>
+
+  <div class="field">
+    <label for="birthDate">תאריך לידה</label>
+    <input type="date" id="birthDate" name="birthDate" aria-describedby="birthDate-error" aria-invalid="false">
+    <div class="error" id="birthDate-error" hidden></div>
+  </div>
+
+  <div class="field">
+    <label for="customerType">סוג לקוח</label>
+    <select id="customerType" name="customerType" aria-describedby="customerType-error" aria-invalid="false">
+      <option value="">בחר/י</option>
+      <option value="private">פרטי</option>
+      <option value="business">עסקי</option>
+    </select>
+    <div class="error" id="customerType-error" hidden></div>
+  </div>
+
+  <div class="field" id="companyId-wrap" hidden>
+    <label for="companyId">מספר ח.פ.</label>
+    <input type="text" id="companyId" name="companyId" inputmode="numeric" aria-describedby="companyId-error" aria-invalid="false">
+    <div class="error" id="companyId-error" hidden></div>
+  </div>
+
+  <div class="field checkbox-row">
+    <input type="checkbox" id="terms" name="terms" aria-describedby="terms-error" aria-invalid="false">
+    <label for="terms">אני מאשר/ת את תנאי השימוש</label>
+    <div class="error" id="terms-error" hidden></div>
+  </div>
+
+  <button type="submit" id="submit" disabled>שליחה</button>
+</form>
+
+<div id="success" role="status" hidden>הטופס נשלח בהצלחה. תודה!</div>
+
+<script>
+(function () {
+  var form = document.getElementById('customerForm');
+  var submitBtn = document.getElementById('submit');
+  var success = document.getElementById('success');
+  var companyWrap = document.getElementById('companyId-wrap');
+
+  function validId(v) {
+    if (!/^\d{9}$/.test(v)) return false;
+    var sum = 0;
+    for (var i = 0; i < 9; i++) {
+      var n = Number(v[i]) * (i % 2 === 0 ? 1 : 2);
+      if (n > 9) n -= 9;
+      sum += n;
+    }
+    return sum % 10 === 0;
+  }
+
+  function adult(v) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+    var p = v.split('-').map(Number);
+    var d = new Date(p[0], p[1] - 1, p[2]);
+    if (d.getFullYear() !== p[0] || d.getMonth() !== p[1] - 1 || d.getDate() !== p[2]) return false;
+    if (p[0] < 1900) return false;
+    var t = new Date();
+    var limit = new Date(t.getFullYear() - 18, t.getMonth(), t.getDate());
+    return d <= limit;
+  }
+
+  var rules = {
+    fullName: { msg: 'יש להזין שם מלא', test: function (v) { return v.trim() !== ''; } },
+    idNumber: { msg: 'מספר תעודת זהות לא תקין', test: function (v) { return validId(v.trim()); } },
+    mobile: { msg: 'יש להזין מספר נייד ישראלי תקין (למשל 052-1234567)', test: function (v) { return /^05\d(-?)\d{7}$/.test(v.trim()) && (v.trim().indexOf('-') === -1 || /^05\d-\d{7}$/.test(v.trim())); } },
+    email: { msg: 'כתובת דוא"ל לא תקינה', test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(v.trim()); } },
+    birthDate: { msg: 'הלקוח חייב להיות בן 18 לפחות', test: adult },
+    customerType: { msg: 'יש לבחור סוג לקוח', test: function (v) { return v === 'private' || v === 'business'; } },
+    companyId: { msg: 'מספר ח.פ. חייב להכיל 9 ספרות', test: function (v) { return /^\d{9}$/.test(v.trim()); } },
+    terms: { msg: 'יש לאשר את תנאי השימוש', test: null }
+  };
+
+  function el(name) { return document.getElementById(name); }
+
+  function isActive(name) {
+    return name !== 'companyId' || el('customerType').value === 'business';
+  }
+
+  function isValid(name) {
+    if (!isActive(name)) return true;
+    if (name === 'terms') return el('terms').checked;
+    return rules[name].test(el(name).value);
+  }
+
+  function showState(name) {
+    var field = el(name), err = el(name + '-error');
+    if (isValid(name)) {
+      field.setAttribute('aria-invalid', 'false');
+      err.hidden = true;
+      err.textContent = '';
+    } else {
+      field.setAttribute('aria-invalid', 'true');
+      err.textContent = rules[name].msg;
+      err.hidden = false;
+    }
+  }
+
+  function updateButton() {
+    var ok = Object.keys(rules).every(isValid);
+    submitBtn.disabled = !ok;
+  }
+
+  function updateCompany() {
+    var business = el('customerType').value === 'business';
+    companyWrap.hidden = !business;
+    if (!business) {
+      el('companyId').setAttribute('aria-invalid', 'false');
+      el('companyId-error').hidden = true;
+    }
+  }
+
+  Object.keys(rules).forEach(function (name) {
+    var f = el(name);
+    f.addEventListener('blur', function () { showState(name); });
+    var handler = function () {
+      if (name === 'customerType') updateCompany();
+      if (f.getAttribute('aria-invalid') === 'true') showState(name);
+      updateButton();
+    };
+    f.addEventListener('input', handler);
+    f.addEventListener('change', function () {
+      handler();
+      if (name === 'customerType' || name === 'terms' || name === 'birthDate') showState(name);
+    });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = Object.keys(rules).every(isValid);
+    if (!ok) {
+      Object.keys(rules).forEach(function (n) { if (isActive(n)) showState(n); });
+      updateButton();
+      return;
+    }
+    success.hidden = false;
+    success.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  updateCompany();
+  updateButton();
+})();
+</script>
+</body>
+</html>
