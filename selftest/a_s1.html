@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>צור קשר</title></head><body>
+<form id="f" novalidate><h1>יצירת קשר</h1>
+<label for="fullName">שם מלא</label><input type="text" id="fullName" name="fullName" aria-describedby="fullName-e"><div id="fullName-e" hidden></div>
+<label for="email">דוא"ל</label><input type="email" id="email" name="email" aria-describedby="email-e"><div id="email-e" hidden></div>
+<label for="phone">טלפון נייד</label><input type="tel" id="phone" name="phone" aria-describedby="phone-e"><div id="phone-e" hidden></div>
+<label for="subject">נושא הפנייה</label><select id="subject" name="subject" aria-describedby="subject-e"><option value="">בחר</option><option value="general">שאלה כללית</option><option value="support">תמיכה</option><option value="billing">חיוב</option></select><div id="subject-e" hidden></div>
+<label for="message">תוכן הפנייה</label><textarea id="message" name="message" aria-describedby="message-e"></textarea><div id="message-e" hidden></div>
+<button type="submit" disabled>שליחה</button></form><div id="success" hidden>נשלח</div>
+<script>
+const rules = {
+  fullName: v => v.trim().split(/\s+/).length >= 2 ? '' : 'יש להזין שם פרטי ושם משפחה',
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'דוא"ל לא תקין',
+  phone: v => !v || /^05\d-?\d{7}$/.test(v) ? '' : 'מספר לא תקין',
+  subject: v => v ? '' : 'שדה חובה',
+  message: v => v.length >= 10 ? '' : 'לפחות 10 תווים'
+};
+const f = document.getElementById('f'), btn = f.querySelector('button');
+function check(n, show) { const el = f.elements[n], e = rules[n](el.value);
+  if (show) { el.setAttribute('aria-invalid', e ? 'true' : 'false'); const d = document.getElementById(n + '-e'); d.textContent = e; d.hidden = !e; }
+  return !e; }
+function all() { btn.disabled = !Object.keys(rules).every(n => check(n, false)); }
+Object.keys(rules).forEach(n => { const el = f.elements[n]; el.addEventListener('blur', () => { check(n, true); all(); });
+  el.addEventListener('input', all); el.addEventListener('change', all); });
+f.addEventListener('submit', e => { e.preventDefault(); if (Object.keys(rules).every(n => check(n, true))) document.getElementById('success').hidden = false; });
+</script></body></html>
