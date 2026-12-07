@@ -137,7 +137,7 @@ def write_reports(rows):
         vals = [v for v in vals if v is not None]
         if not vals: return "—"
         m = statistics.mean(vals)
-        return f"{m:{fmt}} ({min(vals):{fmt}}–{max(vals):{fmt}})" if len(vals) > 1 else f"{m:{fmt}}"
+        return f"{m:{fmt}} ({min(vals):{fmt}}-{max(vals):{fmt}})"  # "-" keeps a range in order in right-to-left text if len(vals) > 1 else f"{m:{fmt}}"
     FMT = {"input_tokens": ",.0f", "output_tokens": ",.0f", "cost_usd": ".4f", "latency_s": ".1f", "generated_lines": ",.0f"}
     lines = ["# תוצאות", "", "כל ערך בטבלאות הוא ממוצע על פני ההרצות, ובסוגריים מופיע הטווח. "
              f"בזמן הבדיקה התאריך בדפדפן נקבע ל-{config.FIXED_TODAY}.", "", repro.LEGEND, ""]
@@ -161,7 +161,7 @@ def write_reports(rows):
               f"- `renderer.js`: {loc(os.path.join(ROOT, 'lib', 'renderer.js'))} (משמש בגישות B1 ו-B2)", "",
               f"העלות הכוללת של הניסוי: ${sum((r['cost_usd'] or 0) for r in rows):.4f}"] + \
              [f"- {m}: ${sum((r['cost_usd'] or 0) for r in rows if r['model'] == m):.4f}" for m in models]
-    open(os.path.join(RESULTS_DIR, "summary.md"), "w", encoding="utf-8").write("\n".join(lines))
+    open(os.path.join(RESULTS_DIR, "summary.md"), "w", encoding="utf-8").write(repro.rtl("\n".join(lines)))
 
 def write_catalog():
     os.makedirs(RESULTS_DIR, exist_ok=True)
@@ -174,7 +174,7 @@ def write_catalog():
             out.append("| " + " | ".join(cell(x) for x in (t["id"], names[t["cat"]], t["req"], t["desc"], t["input"],
                                                               t["expected"], t["condition"])) + " |")
         out.append("")
-    open(os.path.join(RESULTS_DIR, "test_catalog.md"), "w", encoding="utf-8").write("\n".join(out))
+    open(os.path.join(RESULTS_DIR, "test_catalog.md"), "w", encoding="utf-8").write(repro.rtl("\n".join(out)))
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--force", action="store_true"); ap.add_argument("--catalog", action="store_true")

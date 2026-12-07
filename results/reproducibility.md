@@ -1,3 +1,5 @@
+<div dir="rtl">
+
 # פרטי שחזור הניסוי
 
 הסקריפט `repro.py` יוצר את הקובץ הזה מיומני ההרצה. כל ערך בו נקרא מקבצי `request.json` ו-`meta.json` של ההרצות ולא הוזן ידנית.
@@ -63,6 +65,8 @@
 הסכמות שלמטה נלקחו מקובץ `request.json` של הרצה אמיתית, כלומר מהגוף שנשלח ל-API. הסקריפט בודק שהסכמה זהה בכל ההרצות של אותה גישה.
 
 ### סכמה מוגבלת (B1), זהה ב-30 הרצות
+
+<div dir="ltr">
 
 ```json
 {
@@ -215,7 +219,11 @@
 }
 ```
 
+</div>
+
 ### סכמה מורחבת (B2), זהה ב-30 הרצות
+
+<div dir="ltr">
 
 ```json
 {
@@ -401,11 +409,15 @@
 }
 ```
 
+</div>
+
 ## 6. תיאור אלגוריתמי של ה-Renderer ושל הבודק האוטומטי
 
 ### 6.1 ה-Renderer (`lib/renderer.js`, גישות B1 ו-B2)
 
 ה-Renderer לא מוסיף לוגיקת תקינות משלו. הוא רק ממפה את ה-JSON לקריאות ל-API של `ds.js`.
+
+<div dir="ltr">
 
 ```
 Algorithm R  renderConfig(config, container)
@@ -427,7 +439,11 @@ AddField(builder, f):
    builder.select(opts) | builder.checkbox(opts) | builder.field(opts)   ▷ by f.type
 ```
 
+</div>
+
 ### 6.2 כלל התקינות של שדה בספרייה (`lib/ds.js`, גישות B1, B2, C)
+
+<div dir="ltr">
 
 ```
 Algorithm V  error(f)                       ▷ evaluated on every change; shown after the first blur
@@ -441,9 +457,13 @@ Algorithm V  error(f)                       ▷ evaluated on every change; shown
 Submit / Next enabled  ⇔  error(f) = "" for every field f of the form / current step
 ```
 
+</div>
+
 ### 6.3 הבודק האוטומטי (`evaluate.py`, `tests/engine.py`, `tests/catalog.py`)
 
 הבודק תלוי רק בממשק הטכני המחייב (`scenarios/contract.md`) ולא בגישה שיצרה את הדף.
+
+<div dir="ltr">
 
 ```
 Algorithm T  Evaluate(page P, scenario s)
@@ -461,6 +481,8 @@ Rejected(field, v): (aria-invalid = "true" ∧ visible linked error text)
                     ∨ (field has maxlength ∧ |v| > maxlength ∧ value = v[0..maxlength))   ▷ typing blocked
 Error text = a linked element that is visible and non-empty, excluding a hint whose text is unchanged
 ```
+
+</div>
 
 סוגי הבדיקות בקטלוג:
 
@@ -540,3 +562,6 @@ Error text = a linked element that is visible and non-empty, excluding a hint wh
 כשהשדה `output_config.format` נשלח (B1 ו-B2), ה-API מגביל את הפענוח בצד השרת כך שהפלט תואם לסכמה (Structured Outputs). זה מנגנון הגבלת הפענוח שתואר בסעיף 5.2, והוא ההבדל המכוון בין הגישות ולא הבדל בתנאי ההרצה. בהנחיה החופשית וב-Grounding המודל מייצר טקסט חופשי, והקוד מחולץ ממנו בביטוי רגולרי קבוע.
 
 יש שני הבדלים נוספים שלא קשורים למנגנון היצירה, וצריך לזכור אותם כשמפרשים את התוצאות. הראשון הוא אורך ההקשר: הקלט של C ושל B1/B2 ארוך מזה של A, כי הוא כולל את תיעוד הספרייה או את הסכמה (ראו סעיף 4). השני הוא קוד שנכתב מראש: B1, B2 ו-C נשענות על `ds.js` (ו-B1/B2 גם על `renderer.js`), ו-A לא. לכן ההשוואה בין A לשאר הגישות היא השוואה בין מערכות שלמות, וההשוואות המבוקרות הן B1 מול B2 (רק הייצוג משתנה) ו-B2 מול C (רק המנגנון משתנה, על אותה תשתית).
+
+
+</div>

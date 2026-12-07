@@ -311,7 +311,7 @@ def catalog(sc):
             out.append(check("summary shows birth date", any(d in txt for d in ("1990-01-01", "01/01/1990", "1.1.1990", "01.01.1990", "1/1/1990"))))
             out.append(check("summary shows start date", any(d in txt for d in ("2027-01-15", "15/01/2027", "15.1.2027", "15.01.2027", "15/1/2027"))))
             return out
-        t.append(T(f"{p}-B10", "R-summary", "B", "מסך הסיכום מציג את כל הערכים", "שלבים 1–2 עם ערכי הבסיס (רכב)",
+        t.append(T(f"{p}-B10", "R-summary", "B", "מסך הסיכום מציג את כל הערכים", "שלבים 1-2 עם ערכי הבסיס (רכב)",
                    "#summary מכיל את כל הערכים ואת התווית \"רכב\"", "כל הערכים מופיעים", summary))
         def summary_home(ui):
             goto_step(ui, sc, 1)

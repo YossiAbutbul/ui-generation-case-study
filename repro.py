@@ -246,6 +246,19 @@ def section_equivalence(runs):
     return L
 
 
+def rtl(md):
+    """Lay a generated Markdown file out right to left on GitHub. Fenced code blocks stay left to right."""
+    out, inside = [], False
+    for line in md.split("\n"):
+        if line.startswith("```") and not inside:
+            out += ['<div dir="ltr">', "", line]; inside = True
+        elif line.startswith("```") and inside:
+            out += [line, "", "</div>"]; inside = False
+        else:
+            out.append(line)
+    return '<div dir="rtl">\n\n' + "\n".join(out) + "\n\n</div>\n"
+
+
 def write(runs_dir=None, results_dir=None, eval_env=None):
     runs_dir = runs_dir or os.path.join(ROOT, "runs"); results_dir = results_dir or os.path.join(ROOT, "results")
     runs = load_runs(runs_dir)
@@ -259,7 +272,7 @@ def write(runs_dir=None, results_dir=None, eval_env=None):
         L += ["סביבת הבודק: " + ", ".join(f"{k} {v}" for k, v in eval_env.items()) + ".", ""]
     L += section_cost(runs) + section_equivalence(runs)
     os.makedirs(results_dir, exist_ok=True)
-    open(os.path.join(results_dir, "reproducibility.md"), "w", encoding="utf-8").write("\n".join(L))
+    open(os.path.join(results_dir, "reproducibility.md"), "w", encoding="utf-8").write(rtl("\n".join(L)))
 
 
 if __name__ == "__main__":
