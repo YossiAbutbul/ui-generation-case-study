@@ -123,11 +123,11 @@ python tools\screenshots.py
 | מודל | תרחיש | A | B1 | B2 | C |
 |---|---|---|---|---|---|
 | Haiku | s1_contact | 0.98 | 1.00 | 1.00 | 1.00 |
-| Haiku | s2_insurance | 1.00 | 0.91 | 1.00 | 1.00 |
+| Haiku | s2_insurance | 1.00 | 0.90 | 1.00 | 1.00 |
 | Haiku | s3_wizard | 0.89 | 0.88 | 1.00 | 1.00 |
 | Sonnet | s1_contact | 1.00 | 1.00 | 1.00 | 1.00 |
-| Sonnet | s2_insurance | 1.00 | 0.91 | 1.00 | 1.00 |
-| Sonnet | s3_wizard | 1.00 | 0.89 | 1.00 | 1.00 |
+| Sonnet | s2_insurance | 1.00 | 0.90 | 1.00 | 1.00 |
+| Sonnet | s3_wizard | 1.00 | 0.88 | 1.00 | 1.00 |
 
 הסכמה המורחבת וה-Grounding עברו את כל הבדיקות בכל 60 ההרצות שלהן.
 
