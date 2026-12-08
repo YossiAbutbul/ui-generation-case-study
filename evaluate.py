@@ -12,6 +12,7 @@ Outputs:
     results/test_catalog.md         every test: id, requirement, input, expected output, success condition
 """
 import argparse, csv, glob, json, os, statistics, sys, traceback
+from decimal import Decimal, ROUND_HALF_UP
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -50,19 +51,20 @@ def run_tests(browser, html_path, sc):
 
 def metrics(results, conform, approach):
     req = [r for r in results if r["cat"] in REQ_CATS]
-    rate = lambda xs: round(sum(r["pass"] for r in xs) / len(xs), 3) if xs else None
+    # full precision: the summary averages these, and rounding here first would round twice
+    rate = lambda xs: sum(r["pass"] for r in xs) / len(xs) if xs else None
     reqs = {}
     for r in req:
         for q in r["req"].split(","): reqs.setdefault(q, []).append(r["pass"])
     u_checks = [c for r in results if r["cat"] == "U" for c in r["checks"]]
     return {
         "compliance": rate(req),
-        "violation": round(sum(not all(v) for v in reqs.values()) / len(reqs), 3) if reqs else None,
-        "unrequested": round(sum(not c["pass"] for c in u_checks) / len(u_checks), 3) if u_checks else 1.0,
+        "violation": sum(not all(v) for v in reqs.values()) / len(reqs) if reqs else None,
+        "unrequested": sum(not c["pass"] for c in u_checks) / len(u_checks) if u_checks else 1.0,
         "structural": rate([r for r in results if r["cat"] in ("S", "A")]),
         "semantic": rate([r for r in results if r["cat"] == "V"]),
         "behavioral": rate([r for r in results if r["cat"] == "B"]),
-        "library_conformity": (round(conform["library_elements"] / conform["elements"], 3)
+        "library_conformity": (conform["library_elements"] / conform["elements"]
                                if approach in ("B1", "B2", "C") and conform["elements"] else None),
         "tests_passed": sum(r["pass"] for r in results), "tests_total": len(results),
     }
@@ -94,6 +96,7 @@ def evaluate_all(force):
             res_p = os.path.join(d, "results.json")
             if os.path.exists(res_p) and not force:
                 out = json.load(open(res_p, encoding="utf-8"))
+                out["metrics"] = metrics(out["results"], out["conformity"], ap)  # from the stored pass/fail, not the stored rounded values
             else:
                 html = os.path.join(d, "output.html")
                 if os.path.exists(html):
@@ -133,11 +136,16 @@ def write_reports(rows):
     cols = [("compliance", "עמידה בדרישות"), ("violation", "הפרת דרישות"), ("unrequested", "אילוצים שלא התבקשו"),
             ("structural", "תקינות מבנית"), ("semantic", "תקינות סמנטית"), ("behavioral", "תקינות התנהגותית"),
             ("library_conformity", "התאמה לספרייה")]
+    def num(v, fmt):
+        # round half up on the decimal value: f"{0.975:.2f}" gives 0.97, because the float is 0.97499...
+        places = int(fmt.rsplit(".", 1)[1].rstrip("f"))
+        d = Decimal(repr(round(v, 9))).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
+        return format(d, fmt)
     def agg(vals, fmt=".2f"):
         vals = [v for v in vals if v is not None]
         if not vals: return "—"
         m = statistics.mean(vals)
-        return f"{m:{fmt}} ({min(vals):{fmt}}-{max(vals):{fmt}})"  # "-" keeps a range in order in right-to-left text if len(vals) > 1 else f"{m:{fmt}}"
+        return f"{num(m, fmt)} ({num(min(vals), fmt)}-{num(max(vals), fmt)})"  # "-" keeps a range in order in right-to-left text if len(vals) > 1 else f"{m:{fmt}}"
     FMT = {"input_tokens": ",.0f", "output_tokens": ",.0f", "cost_usd": ".4f", "latency_s": ".1f", "generated_lines": ",.0f"}
     lines = ["# תוצאות", "", "כל ערך בטבלאות הוא ממוצע על פני ההרצות, ובסוגריים מופיע הטווח. "
              f"בזמן הבדיקה התאריך בדפדפן נקבע ל-{config.FIXED_TODAY}.", "", repro.LEGEND, ""]
